@@ -14,14 +14,14 @@ import { loadGuide, nightRow } from './catalog.ts'
 import { body, json, sqlValue, type Context } from './http.ts'
 
 // Keys are produced by the whitelisting validators. No identifier comes from request keys.
-function save(ctx: Context, table: 'venues' | 'tonight', row: object) {
+function save(ctx: Context, table: 'venues' | 'tonight', row: object, create = false) {
   const columns = Object.keys(row)
   const key = table === 'venues' ? ['id'] : ['venueId', 'date']
   const update = columns.filter((col) => !key.includes(col)).map((col) => col + '=excluded.' + col)
   return ctx.db
     .prepare(
       `INSERT INTO ${table}(${columns.join(',')}) VALUES (${columns.map(() => '?').join(',')})
-      ON CONFLICT(${key.join(',')}) DO UPDATE SET ${update.join(',')}`,
+      ON CONFLICT(${key.join(',')}) DO ${create ? 'NOTHING' : 'UPDATE SET ' + update.join(',')}`,
     )
     .bind(...Object.values(row).map(sqlValue))
 }
@@ -109,6 +109,7 @@ export async function admin(ctx: Context) {
   const { request, url, db, now, today } = ctx
   const path = url.pathname
   const action = request.method + ' ' + path
+  if (action === 'GET /api/admin/guide') return json(await loadGuide(ctx, weekend(now).friday))
   if (action === 'GET /api/admin/queue') return queue(ctx)
   if (action === 'GET /api/admin/export') return exportFile(ctx)
   if (action === 'GET /api/admin/nights') {
@@ -158,10 +159,15 @@ export async function admin(ctx: Context) {
     return json({ copied: result.results.length })
   }
   const venue = path.match(/^\/api\/admin\/venues\/([a-z0-9-]+)$/)
-  if (venue && request.method === 'PUT') {
+  if (venue && ['PUT', 'POST'].includes(request.method)) {
     const data = venueInput(await body(ctx, 16384), today)
     requireThat(data.id === slug(venue[1]), 'The venue ID cannot change.')
-    await save(ctx, 'venues', data).run()
+    const result = await save(ctx, 'venues', data, request.method === 'POST').run()
+    requireThat(
+      result.meta.changes,
+      'This ID is already in use. Edit the existing venue or choose a new ID.',
+      409,
+    )
     return json({ ok: true })
   }
   const feature = path.match(/^\/api\/admin\/venues\/([a-z0-9-]+)\/featured$/)

@@ -41,3 +41,8 @@
 - Design for 390px first. Use a dark, high-contrast palette, one lime action colour, an original illustrated Vancouver skyline and original SVG music icons. No venue photographs. Bundle Archivo and DM Sans locally through Fontsource. Use the same working title for the wordmark, page and generated web manifest.
 - Use real routes with static fallback, a bottom mobile navigation bar and a three-column desktop layout. Keep search and filters in memory, a linkable venue/date and a direct route back after sign-in. Favourites are bookmarks. Display the regular beer range first when available, otherwise cocktails. The detail page lists both.
 - Install a versioned offline shell and retain only the latest public guide for connection loss. Offline shows its snapshot date and removes all nightly details. No private API, public comment or token storage in the service worker. Require connectivity to write. Use responsive images from code and PNG app icons rendered at build time.
+
+## Curator interface
+
+- Give moderators a separate report and claim inbox, with flagged comments first. A compact editable table on desktop and expanding rows on phones share a single validated batch. Pasted tab-separated rows replace complete rows only after review. A last-week copy only prepares empty rows. Keep data in memory when switching admin sections and prompt on browser unload with pending work.
+- Add a protected venue-create action with duplicate detection, in addition to editing. Refresh the curator view without the public edge cache after writes. Label feature placement wherever the public sees it. Queue review stays separate from editing a venue, including any proposed corrections.
