@@ -100,3 +100,9 @@
 
 - A short review of regular public menus added serving sizes and priced examples at The Yale Saloon, Malone’s, El Furniture Warehouse, GRETA and The Alibi Room. This brings menu coverage to 14 venues. Link both lists where a venue publishes beer and cocktails separately. Keep the older WestOak PDF out of current figures. See [the register](DATA_SOURCES.md) for the menus, selections and date.
 - Keep a known filter active when the visitor chooses to clear only the filters with missing evidence. Verify posted menu prices never set the nightly cover. Recreate the review database from the updated seed after confirming the earlier store contained only synthetic activity.
+
+## Final verification and transfer
+
+- The local D1 interface rejected the optional SQLite integrity pragma. Used D1 foreign-key checks and repeated both seed modes in fresh SQLite stores with full integrity checks. All supported checks passed. Physical device installation, production CPU, hosted provider consent and live door information remain unverified.
+- Stopped local servers after testing, leaving the migrated and seeded review state intact. A fresh startup aligns the sample picks with the current Vancouver weekend and leaves the documented port free. Keep only the six requested captures in Git.
+- Pushed the completed application to the verified private personal repository. The branch matched local commit 3e0a8e4. Keep the handoff and this receipt in a closing documentation commit.
