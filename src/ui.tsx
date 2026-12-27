@@ -269,7 +269,13 @@ export function Verdict({ card, detail = false }: { card: Card; detail?: boolean
         <p className="reason">{n.reason}</p>
       ) : (
         <p className="no-pick">
-          {detail ? 'No curator verdict for this night yet.' : 'Verdict pending for this night.'}
+          {detail
+            ? 'No curator verdict for this night yet.'
+            : v.hours
+              ? 'Typical hours · ' + v.hours
+              : v.door
+                ? 'Usual door · ' + v.door
+                : 'Verdict pending for this night.'}
         </p>
       )}
     </>

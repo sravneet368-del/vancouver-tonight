@@ -227,3 +227,12 @@ test('PWA first-visit offline snapshot, no account caches, deep links and recove
   }
   await expect(page.getByText(/Offline · Saved/)).toHaveCount(0)
 })
+
+test('an expired shared link keeps its original date and hides all nightly facts', async ({ page }) => {
+  await page.goto('/venue/gorg-o-mish?date=2025-12-26')
+  await expect(page.getByText('Fri, Dec 26', { exact: true })).toBeVisible()
+  await expect(page.getByText('Night ended · Details expired')).toBeVisible()
+  await expect(page.getByText('Go for the long sets and stay for the sunrise.')).toHaveCount(0)
+  await page.getByRole('link', { name: 'View the current lineup' }).click()
+  await expect(page.getByRole('article')).toHaveCount(35)
+})

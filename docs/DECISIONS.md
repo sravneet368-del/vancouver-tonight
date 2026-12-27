@@ -52,3 +52,8 @@
 - Use Playwright with fresh isolated local D1 stores for Chromium, Firefox and WebKit. Exercise the offline service worker and automated accessibility rules in Chromium. Keep the latter separate from manual visual inspection. Include a narrow 320px viewport through 1920px in the layout checks.
 - WebKit would not persist the required Secure cookie over loopback HTTP here. Retained cookie protections and added a local-only HTTPS command for that engine. Ignore the temporary certificate only inside the WebKit test context.
 - Fixed a demo admin redirect race by finishing the sign-in action before routing. Preload an anonymous snapshot at service-worker installation for first-visit offline use. Keep the skyline inside its container at every width and use static text for desktop editor row labels. Review the 390px form with the submission control in view.
+
+## Overnight links
+
+- Keep the Sunday 04:00 default changeover. From then to noon, include any Saturday entry that has a later confirmed close in the same D1 query. A separate after-hours link keeps it available up to the actual close. Previously shared venue links keep their own date and show expired facts as TBC.
+- When no verdict exists, a card can still show explicitly typical hours or a published door policy. Neither substitutes for tonight’s times in the late filter. Keep locally rehearsed member submissions when rotating the built-in sample reports.

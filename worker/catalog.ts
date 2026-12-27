@@ -1,6 +1,6 @@
 import type { Guide, Night, Venue, Summary, PublicReport } from '../shared/types.ts'
 import { visibleNight } from '../shared/catalog.ts'
-import { addDays, weekend } from '../shared/time.ts'
+import { addDays, previousSaturday, weekend } from '../shared/time.ts'
 import { requireThat } from '../shared/validate.ts'
 import { json, type Context } from './http.ts'
 
@@ -18,9 +18,10 @@ export const nightRow = (n: Night): Night => ({ ...n, sample: !!n.sample })
 
 export async function loadGuide(ctx: Context, friday: string, raw = false): Promise<Guide> {
   const { db, now } = ctx
+  const extra = raw ? null : previousSaturday(now)
   const [venues, nights, summaries] = await db.batch([
     db.prepare('SELECT * FROM venues ORDER BY name'),
-    db.prepare('SELECT * FROM tonight WHERE date IN (?,?)').bind(friday, addDays(friday, 1)),
+    db.prepare('SELECT * FROM tonight WHERE date IN (?,?,?)').bind(friday, addDays(friday, 1), extra),
     db.prepare('SELECT * FROM approved_summary'),
   ])
   return {
@@ -28,7 +29,9 @@ export async function loadGuide(ctx: Context, friday: string, raw = false): Prom
     now,
     demo: ctx.demo,
     venues: venues.results.map(venueRow),
-    nights: (nights.results as Night[]).map((n) => (raw ? nightRow(n) : visibleNight(nightRow(n), now))),
+    nights: (nights.results as Night[])
+      .map((n) => (raw ? nightRow(n) : visibleNight(nightRow(n), now)))
+      .filter((n) => n.date !== extra || !n.stale),
     summaries: (summaries.results as Summary[]).map((r) => ({ ...r, sample: !!r.sample })),
   }
 }

@@ -195,7 +195,7 @@ function ReportLinks({ card }: { card: Card }) {
   const { date: today } = vancouver(now)
   const previous = addDays(today, -1)
   const real = canReport(date, now)
-  const preview = guide.demo && date > today
+  const preview = guide.demo && date > today && [guide.friday, addDays(guide.friday, 1)].includes(date)
   const existing = account.reports.find((r) => r.venueId === id && r.night === date)
   const yesterday = previous !== date && canReport(previous, now)
   function url(d: string) {
@@ -258,6 +258,11 @@ export function VenuePage() {
               <span className="small muted">Prices in CAD</span>
             </div>
             <Verdict card={card} detail />
+            {card.stale && (
+              <Link to="/" className="inline-link">
+                View the current lineup
+              </Link>
+            )}
             <Rows
               rows={[
                 ['DJ / act', n?.act],

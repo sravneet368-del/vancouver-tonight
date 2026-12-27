@@ -11,7 +11,7 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react'
-import { allTags, filtered, initial, type Filters } from '../shared/catalog.ts'
+import { afterHours, allTags, filtered, initial, type Filters } from '../shared/catalog.ts'
 import { areas } from '../shared/config.ts'
 import { addDays, weekend } from '../shared/time.ts'
 import { useApp } from './context'
@@ -58,7 +58,11 @@ function FilterSheet({
   const { account, cards } = useApp()
   const [draft, setDraft] = useState(values)
   const update = (value: Partial<Filters>) => setDraft({ ...draft, ...value })
-  const result = filtered(cards, { ...draft, favourites: saved || draft.favourites }, account.favourites)
+  const result = filtered(
+    cards,
+    { ...draft, favourites: !!account.user && (saved || draft.favourites) },
+    account.favourites,
+  )
   return (
     <Sheet title="Filters" close={close}>
       <div className="sheet-body controls">
@@ -179,7 +183,8 @@ const sorts = [
   ['name', 'Name A–Z'],
 ]
 export default function Home({ filters, setFilters, sort, setSort, saved }: Props) {
-  const { account, guide, cards, now } = useApp()
+  const { account, guide, date, changeDate, cards, now } = useApp()
+  const extra = afterHours(guide, now)
   const [show, setShow] = useState(false)
   const genres = [
     ...new Set([
@@ -238,6 +243,17 @@ export default function Home({ filters, setFilters, sort, setSort, saved }: Prop
           <Dates />
         </div>
       </section>
+      {extra && (
+        <button
+          className="late-switch"
+          onClick={() => changeDate(date === extra ? guide.friday : extra)}
+        >
+          <Moon size={16} />
+          {date === extra
+            ? 'After hours · ' + dateLabel(extra) + ' · Back to next weekend'
+            : 'Still out? See ' + dateLabel(extra) + ' after hours'}
+        </button>
+      )}
       {weekend(now).thursday && (
         <p className="thursday">
           <CalendarDays size={17} />
@@ -340,7 +356,7 @@ export default function Home({ filters, setFilters, sort, setSort, saved }: Prop
               <X size={14} />
             </button>
           )}
-          {filters.favourites && !saved && (
+          {account.user && filters.favourites && !saved && (
             <button onClick={() => update({ favourites: false })}>
               Saved
               <X size={14} />

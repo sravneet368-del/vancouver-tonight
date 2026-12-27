@@ -29,7 +29,9 @@ export function seed(mode: 'local' | 'production' | 'clean', now = Date.now()) {
     const data = samples(now)
     // Rotate only fixtures on a new business night. Never replace a curator's edit.
     sql.push(`DELETE FROM tonight WHERE sample=1 AND date<>${literal(data.nights[0].date)};`)
-    sql.push(`DELETE FROM reports WHERE sample=1 AND night<>${literal(data.reports[0].night)};`)
+    sql.push(
+      `DELETE FROM reports WHERE sample=1 AND userId IN (SELECT id FROM users WHERE sample=1) AND night<>${literal(data.reports[0].night)};`,
+    )
     for (const n of data.nights) {
       nightInput(n, today, n.updatedAt)
       sql.push(insert('tonight', n))

@@ -3,6 +3,7 @@ import test from 'node:test'
 import { handle } from '../worker/index.ts'
 import { blankNight } from '../shared/validate.ts'
 import { database, appOrigin, request, now } from './db.ts'
+import { afterHours, cardsFor } from '../shared/catalog.ts'
 import { csvCell } from '../worker/admin.ts'
 import type { Account, Guide, PublicReport, Queues, Night } from '../shared/types.ts'
 
@@ -250,4 +251,24 @@ test('hosted demo impersonation blocked, local launch on remote host fails close
   const ctx = request(misconfigured, '/api/auth/demo', 'POST', { role: 'admin', ageConfirmed: true })
   assert.equal((await handle(ctx.request, misconfigured)).status, 403)
   assert.equal((await guest.send('auth/google/callback?state=bad')).status, 303)
+})
+
+test('Sunday after 4am keeps the one confirmed late close accessible until 8am', async () => {
+  const { guest } = setup()
+  const early = Date.parse('2026-12-27T11:00:00Z')
+  const close = Date.parse('2026-12-27T15:00:00Z')
+  const guide: Guide = await (await guest.send('guide', 'GET', undefined, early)).json()
+  assert.equal(guide.friday, '2027-01-01')
+  assert.deepEqual(
+    guide.nights.map((n) => n.venueId),
+    ['gorg-o-mish'],
+  )
+  assert.equal(afterHours(guide, early), '2026-12-26')
+  assert.equal(afterHours(guide, close), null)
+  assert.equal(
+    cardsFor(guide, '2026-12-26', close).find((c) => c.venue.id === 'gorg-o-mish')?.stale,
+    true,
+  )
+  const fresh: Guide = await (await guest.send('guide', 'GET', undefined, close)).json()
+  assert.deepEqual(fresh.nights, [])
 })

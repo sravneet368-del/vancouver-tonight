@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, lazy, Suspense } fro
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router'
 import { Bookmark, Compass, Info, ShieldCheck, UserRound, WifiOff, X } from 'lucide-react'
 import { site } from '../shared/config.ts'
-import { addDays, shortDate, weekend } from '../shared/time.ts'
-import { cardsFor, initial, type Filters } from '../shared/catalog.ts'
+import { addDays, isNight, shortDate, weekend } from '../shared/time.ts'
+import { afterHours, cardsFor, initial, type Filters } from '../shared/catalog.ts'
 import type { Account, Guide } from '../shared/types.ts'
 import { ApiError, errorText, getGuide, guest, read, write } from './api'
 import { AppContext, type Store } from './context'
@@ -106,10 +106,14 @@ export default function App() {
   }, [refresh])
   const selectedParam = new URLSearchParams(search).get('date')
   const friday = guide?.friday ?? weekend(now).friday
+  const extra = guide && afterHours(guide, now)
+  // A shared link must never silently present this weekend as the linked date.
   const date =
-    [selectedParam, picked, weekend(now).selected].find(
-      (d) => d === friday || d === addDays(friday, 1),
-    ) || friday
+    pathname.startsWith('/venue/') && selectedParam && isNight(selectedParam)
+      ? selectedParam
+      : [selectedParam, picked, weekend(now).selected].find(
+          (d) => d === friday || d === addDays(friday, 1) || (!!extra && d === extra),
+        ) || friday
   const cards = useMemo(() => (guide ? cardsFor(guide, date, now) : []), [guide, date, now])
   useEffect(() => {
     if (

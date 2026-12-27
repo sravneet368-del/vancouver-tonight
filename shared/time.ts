@@ -58,6 +58,13 @@ export function weekend(now = Date.now()) {
   const selected = dow === 6 ? saturday : friday
   return { friday, saturday, selected, thursday: day === 4, calendarDate: date }
 }
+// The new guide starts on Sunday at 04:00. Keep access to a longer Saturday
+// listing until its own confirmed closing time, always before the noon cutoff.
+export function previousSaturday(now: number) {
+  const { date, day, minutes } = vancouver(now)
+  return day === 0 && minutes >= 240 && minutes < 720 ? addDays(date, -1) : null
+}
+
 export function shortDate(
   date: string,
   opts: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric' },

@@ -1,5 +1,5 @@
 import type { Card, Guide, Night, Summary, Venue } from './types.ts'
-import { expiresAt, late } from './time.ts'
+import { expiresAt, late, previousSaturday } from './time.ts'
 import { blankNight } from './validate.ts'
 
 export function visibleNight(night: Night, now: number) {
@@ -10,6 +10,13 @@ export function visibleNight(night: Night, now: number) {
     sample: night.sample,
     updatedAt: night.updatedAt,
   }
+}
+export function afterHours(guide: Guide, now: number) {
+  const previous = previousSaturday(now)
+  return previous &&
+    guide.nights.some((n) => n.date === previous && !n.stale && now < expiresAt(previous, n.closes))
+    ? previous
+    : null
 }
 export function cardsFor(guide: Guide, date: string, now: number): Card[] {
   const summaries = new Map<string, Summary>(guide.summaries.map((r) => [r.venueId, r]))
