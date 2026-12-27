@@ -1,0 +1,1134 @@
+[
+  {
+    "id": "the-roxy",
+    "name": "The Roxy",
+    "area": "Granville",
+    "address": "932 Granville St",
+    "skytrain": "Vancouver City Centre",
+    "ageLimit": null,
+    "hours": null,
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Live music",
+      "Nightclub"
+    ],
+    "genres": [],
+    "ticketUrl": "https://www.roxyvan.com/guestlist",
+    "website": "https://www.roxyvan.com/contact-1",
+    "instagram": null,
+    "sources": [
+      "https://www.roxyvan.com/contact-1",
+      "https://www.roxyvan.com/venue-rental",
+      "https://www.roxyvan.com/guestlist"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "commodore-ballroom",
+    "name": "Commodore Ballroom",
+    "area": "Granville",
+    "address": "868 Granville St",
+    "skytrain": "Vancouver City Centre",
+    "ageLimit": "Usually 19+ · check event",
+    "hours": null,
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Live music",
+      "Concert hall"
+    ],
+    "genres": [],
+    "ticketUrl": "https://www.commodoreballroom.com/shows",
+    "website": "https://www.commodoreballroom.com/visit",
+    "instagram": null,
+    "sources": [
+      "https://www.commodoreballroom.com/visit",
+      "https://www.commodoreballroom.com/shows"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "the-pearl",
+    "name": "The Pearl",
+    "area": "Granville",
+    "address": "881 Granville St",
+    "skytrain": "Vancouver City Centre",
+    "ageLimit": null,
+    "hours": null,
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Live music",
+      "Dance floor"
+    ],
+    "genres": [],
+    "ticketUrl": "https://thepearlvancouver.com/all-shows/",
+    "website": "https://thepearlvancouver.com/about-pearl/",
+    "instagram": null,
+    "sources": [
+      "https://thepearlvancouver.com/about-pearl/",
+      "https://thepearlvancouver.com/all-shows/"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "yale-saloon",
+    "name": "The Yale Saloon",
+    "area": "Granville",
+    "address": "1300 Granville St",
+    "skytrain": "Yaletown–Roundhouse",
+    "ageLimit": "19+",
+    "hours": "8 pm – late",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Line dancing",
+      "Dance floor"
+    ],
+    "genres": [
+      "Country"
+    ],
+    "ticketUrl": "https://yalesaloon.com/",
+    "website": "https://yalesaloon.com/",
+    "instagram": null,
+    "sources": [
+      "https://yalesaloon.com/",
+      "https://yalesaloon.com/faq"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "twelve-west",
+    "name": "Twelve West",
+    "area": "Granville",
+    "address": "1219 Granville St",
+    "skytrain": "Yaletown–Roundhouse",
+    "ageLimit": null,
+    "hours": "9:30 pm – 4 am",
+    "dressCode": "Collared shirt and dress shoes suggested. Avoid sportswear.",
+    "door": "Smart casual",
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Nightclub",
+      "VIP tables"
+    ],
+    "genres": [
+      "Top 40",
+      "Hip-hop"
+    ],
+    "ticketUrl": "https://twelvewest.ca/",
+    "website": "https://twelvewest.ca/",
+    "instagram": null,
+    "sources": [
+      "https://twelvewest.ca/",
+      "https://discotech.me/vancouver/twelve-west/"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "rec-room",
+    "name": "The Rec Room",
+    "area": "Granville",
+    "address": "855 Granville St",
+    "skytrain": "Vancouver City Centre",
+    "ageLimit": "19+ after 10 pm",
+    "hours": null,
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Arcade",
+      "Bar"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://www.therecroom.com/granville/eats",
+    "instagram": null,
+    "sources": [
+      "https://www.therecroom.com/granville/eats"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "pawn-shop",
+    "name": "The Pawn Shop",
+    "area": "Granville",
+    "address": "1117 Granville St",
+    "skytrain": "Yaletown–Roundhouse",
+    "ageLimit": null,
+    "hours": "Until 2 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": 6.95,
+    "beerMax": 6.95,
+    "cocktailMin": 14.95,
+    "cocktailMax": 19.95,
+    "menuNote": "14 oz draft and selected 2 oz margaritas",
+    "menuUrl": "https://thepawnshopyvr.com/drinks-menu/",
+    "vibes": [
+      "Tequila bar",
+      "Tacos"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://thepawnshopyvr.com/about-us/",
+    "instagram": null,
+    "sources": [
+      "https://thepawnshopyvr.com/about-us/",
+      "https://thepawnshopyvr.com/",
+      "https://thepawnshopyvr.com/drinks-menu/"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "dublin-calling",
+    "name": "Dublin Calling",
+    "area": "Granville",
+    "address": "900 Granville St",
+    "skytrain": "Vancouver City Centre",
+    "ageLimit": "19+ after 10 pm",
+    "hours": "Noon – 3 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Sports bar",
+      "Dance floor"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://www.dublincalling.com/vancouver/home",
+    "instagram": null,
+    "sources": [
+      "https://www.dublincalling.com/vancouver/home",
+      "https://www.dublincalling.com/vancouver/faq",
+      "https://www.dublincalling.com/vancouver/events"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "two-parrots",
+    "name": "Two Parrots Bar & Grill",
+    "area": "Granville",
+    "address": "1202 Granville St",
+    "skytrain": "Yaletown–Roundhouse",
+    "ageLimit": null,
+    "hours": "Until 2 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": 5.75,
+    "beerMax": 6.75,
+    "cocktailMin": 7,
+    "cocktailMax": 10.95,
+    "menuNote": "16 oz draft and selected mixed drinks",
+    "menuUrl": "https://www.twoparrotsvancouver.com/_files/ugd/8f0180_ecb2707df68c40b4b2b85eb5dc41b9ce.pdf#page=3",
+    "vibes": [
+      "Pub",
+      "Bar & grill"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://www.twoparrotsvancouver.com/",
+    "instagram": null,
+    "sources": [
+      "https://www.twoparrotsvancouver.com/",
+      "https://www.twoparrotsvancouver.com/_files/ugd/8f0180_ecb2707df68c40b4b2b85eb5dc41b9ce.pdf#page=3"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "good-co",
+    "name": "Good Co. Granville",
+    "area": "Granville",
+    "address": "965 Granville St",
+    "skytrain": "Vancouver City Centre",
+    "ageLimit": null,
+    "hours": "4 pm – 3 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Sports bar",
+      "Arcade",
+      "Dance floor"
+    ],
+    "genres": [
+      "Throwbacks"
+    ],
+    "ticketUrl": null,
+    "website": "https://goodcobars.com/locations/granville",
+    "instagram": null,
+    "sources": [
+      "https://goodcobars.com/locations/granville",
+      "https://goodcobars.com/events/open-house-fridays-every-weekend-at-good-co-granville"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "vogue-theatre",
+    "name": "Vogue Theatre",
+    "area": "Granville",
+    "address": "918 Granville St",
+    "skytrain": "Vancouver City Centre",
+    "ageLimit": null,
+    "hours": null,
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Live music",
+      "Theatre"
+    ],
+    "genres": [],
+    "ticketUrl": "https://www.voguetheatre.com/",
+    "website": "https://www.voguetheatre.com/",
+    "instagram": null,
+    "sources": [
+      "https://www.voguetheatre.com/"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "el-furniture",
+    "name": "El Furniture Warehouse",
+    "area": "Granville",
+    "address": "989 Granville St",
+    "skytrain": "Vancouver City Centre",
+    "ageLimit": null,
+    "hours": "11 am – 2 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Late bites",
+      "DJs"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://warehousegroup.ca/vancouver-bc-granville-st/",
+    "instagram": null,
+    "sources": [
+      "https://warehousegroup.ca/vancouver-bc-granville-st/"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "donnellans",
+    "name": "Donnellan’s Irish Pub",
+    "area": "Granville",
+    "address": "1082 Granville St",
+    "skytrain": "Vancouver City Centre",
+    "ageLimit": null,
+    "hours": "Noon – 3 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Irish pub",
+      "Live music",
+      "DJs"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://www.donnellansirishpub.com/",
+    "instagram": null,
+    "sources": [
+      "https://www.donnellansirishpub.com/",
+      "https://www.destinationvancouver.com/vancouver-restaurants/listings/donnellans-irish-bar-ltd-irl-group"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "granville-room",
+    "name": "Granville Room",
+    "area": "Granville",
+    "address": "957 Granville St",
+    "skytrain": "Vancouver City Centre",
+    "ageLimit": null,
+    "hours": "Club 10 pm – 3 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": 7,
+    "beerMax": 8.5,
+    "cocktailMin": 8,
+    "cocktailMax": 15,
+    "menuNote": "Beer and cocktails on the lounge menu. Club prices TBC.",
+    "menuUrl": "https://www.thegranvilleroom.ca/our-menu",
+    "vibes": [
+      "Dance floor",
+      "Cocktails",
+      "Lounge"
+    ],
+    "genres": [],
+    "ticketUrl": "https://www.thegranvilleroom.ca/",
+    "website": "https://www.thegranvilleroom.ca/",
+    "instagram": null,
+    "sources": [
+      "https://www.thegranvilleroom.ca/",
+      "https://www.eventbrite.ca/e/nights-at-957-granville-room-tickets-2001276884033",
+      "https://vanpubs.travelcompass.org/barinfo/Granville%20Room/316",
+      "https://www.thegranvilleroom.ca/our-menu"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "gorg-o-mish",
+    "name": "Gorg-O-Mish",
+    "area": "Granville",
+    "address": "695 Smithe St",
+    "skytrain": "Vancouver City Centre",
+    "ageLimit": "19+",
+    "hours": "2 am – 8 am next morning",
+    "dressCode": "No strict dress code. Avoid offensive clothing.",
+    "door": "Casual",
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "After-hours",
+      "Dance floor"
+    ],
+    "genres": [
+      "House",
+      "Techno"
+    ],
+    "ticketUrl": "https://www.gorgomish.com/",
+    "website": "https://www.gorgomish.com/",
+    "instagram": null,
+    "sources": [
+      "https://www.gorgomish.com/",
+      "https://www.gorgomish.com/faq"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "the-moose",
+    "name": "The Moose",
+    "area": "Granville",
+    "address": "724 Nelson St",
+    "skytrain": "Vancouver City Centre",
+    "ageLimit": null,
+    "hours": "Noon – 2 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": 5.5,
+    "beerMax": 6.75,
+    "cocktailMin": 8.25,
+    "cocktailMax": 14.5,
+    "menuNote": "14 oz draft beer and individual cocktails",
+    "menuUrl": "https://themoosevancouver.ca/pages/drink-menu",
+    "vibes": [
+      "Dive bar",
+      "Jukebox"
+    ],
+    "genres": [
+      "Rock",
+      "Metal"
+    ],
+    "ticketUrl": null,
+    "website": "https://themoosevancouver.ca/",
+    "instagram": null,
+    "sources": [
+      "https://themoosevancouver.ca/",
+      "https://themoosevancouver.ca/pages/drink-menu"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "cabana",
+    "name": "Cabana Lounge",
+    "area": "Granville",
+    "address": "1163 Granville St",
+    "skytrain": "Yaletown–Roundhouse",
+    "ageLimit": null,
+    "hours": null,
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Nightclub",
+      "Two rooms"
+    ],
+    "genres": [
+      "Afrobeats",
+      "Dancehall"
+    ],
+    "ticketUrl": "https://www.cabanavancouver.com/",
+    "website": "https://www.cabanavancouver.com/",
+    "instagram": null,
+    "sources": [
+      "https://www.cabanavancouver.com/",
+      "https://www.eventbrite.ca/e/kulture-room-afrobeats-dancehall-tickets-1980425629369"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "malones",
+    "name": "Malone’s Taphouse",
+    "area": "Granville",
+    "address": "608 W Pender St",
+    "skytrain": "Granville",
+    "ageLimit": null,
+    "hours": "11 am – 1 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Sports bar",
+      "Craft beer"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://malones.bc.ca/",
+    "instagram": null,
+    "sources": [
+      "https://malones.bc.ca/"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "red-room",
+    "name": "The Red Room",
+    "area": "Gastown",
+    "address": "398 Richards St",
+    "skytrain": "Waterfront",
+    "ageLimit": "19+",
+    "hours": null,
+    "dressCode": "Casual most nights. Dress up on Friday. Shirts required.",
+    "door": "Casual",
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Nightclub",
+      "Bass music",
+      "Dance floor"
+    ],
+    "genres": [
+      "Drum & bass",
+      "Dubstep",
+      "Latin",
+      "Top 40"
+    ],
+    "ticketUrl": "https://redroomvancouver.com/",
+    "website": "https://redroomvancouver.com/",
+    "instagram": null,
+    "sources": [
+      "https://redroomvancouver.com/",
+      "https://redroomvancouver.com/faqs/"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "guilt-and-company",
+    "name": "Guilt & Company",
+    "area": "Gastown",
+    "address": "1 Alexander St",
+    "skytrain": "Stadium–Chinatown",
+    "ageLimit": null,
+    "hours": null,
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Live music",
+      "Bar"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://www.guiltandcompany.com/",
+    "instagram": "https://www.instagram.com/guiltandco/",
+    "sources": [
+      "https://gastown.org/listing/guilt-and-company/",
+      "https://gastown.org/patiotown/"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "portside",
+    "name": "The Portside Pub",
+    "area": "Gastown",
+    "address": "7 Alexander St",
+    "skytrain": "Stadium–Chinatown",
+    "ageLimit": null,
+    "hours": "6 pm – 3 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Pub",
+      "DJs"
+    ],
+    "genres": [],
+    "ticketUrl": "https://theportsidepub.com/portside-event/good-music-weekends-4/",
+    "website": "https://theportsidepub.com/",
+    "instagram": null,
+    "sources": [
+      "https://theportsidepub.com/",
+      "https://theportsidepub.com/contact-us/",
+      "https://theportsidepub.com/portside-event/good-music-weekends-4/"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "blarney-stone",
+    "name": "The Blarney Stone",
+    "area": "Gastown",
+    "address": "216 Carrall St",
+    "skytrain": "Stadium–Chinatown",
+    "ageLimit": "19+ for Saturday live show",
+    "hours": "11 am – 3 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Irish pub",
+      "Live music",
+      "Dance floor"
+    ],
+    "genres": [
+      "Rock",
+      "Top 40"
+    ],
+    "ticketUrl": "https://blarneystone.ca/contact/",
+    "website": "https://blarneystone.ca/",
+    "instagram": null,
+    "sources": [
+      "https://blarneystone.ca/",
+      "https://blarneystone.ca/contact/",
+      "https://blarneystone.ca/best-live-music-in-vancouver/",
+      "https://blarneystone.ca/events/live-music-by-the-shenanighans/",
+      "https://vanpubs.travelcompass.org/barinfo/Blarney%20Stone/68"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "lamplighter",
+    "name": "The Lamplighter",
+    "area": "Gastown",
+    "address": "92 Water St",
+    "skytrain": "Waterfront",
+    "ageLimit": null,
+    "hours": null,
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Pub",
+      "DJs",
+      "Bar games"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://www.freehouse.co/locations/lamplighter",
+    "instagram": null,
+    "sources": [
+      "https://www.freehouse.co/locations/lamplighter"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "cambie",
+    "name": "The Cambie Bar & Grill",
+    "area": "Gastown",
+    "address": "300 Cambie St",
+    "skytrain": "Waterfront",
+    "ageLimit": null,
+    "hours": "11 am – 3 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": 6.25,
+    "beerMax": 6.75,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": "Selected 16 oz draft beers",
+    "menuUrl": "https://cambiepubs.com/menu/drink-menu",
+    "vibes": [
+      "Pub",
+      "DJs"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://cambiepubs.com/",
+    "instagram": null,
+    "sources": [
+      "https://cambiepubs.com/",
+      "https://cambiepubs.com/events",
+      "https://cambiepubs.com/menu/drink-menu"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "pourhouse",
+    "name": "Pourhouse",
+    "area": "Gastown",
+    "address": "162 Water St",
+    "skytrain": "Waterfront",
+    "ageLimit": null,
+    "hours": "11:30 am – 1 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": 18,
+    "cocktailMax": 24,
+    "menuNote": "Selected drinks from Classics Vol. 1",
+    "menuUrl": "https://www.pourhousevancouver.com/cocktails",
+    "vibes": [
+      "Cocktails",
+      "Restaurant"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://www.pourhousevancouver.com/contact/",
+    "instagram": null,
+    "sources": [
+      "https://www.pourhousevancouver.com/contact/",
+      "https://www.pourhousevancouver.com/cocktails"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "clough-club",
+    "name": "Clough Club",
+    "area": "Gastown",
+    "address": "212 Abbott St",
+    "skytrain": "Stadium–Chinatown",
+    "ageLimit": null,
+    "hours": null,
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Cocktails",
+      "Live music"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://www.freehouse.co/locations/clough-club",
+    "instagram": null,
+    "sources": [
+      "https://www.freehouse.co/locations/clough-club"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "greta",
+    "name": "GRETA",
+    "area": "Gastown",
+    "address": "50 W Cordova St",
+    "skytrain": "Stadium–Chinatown",
+    "ageLimit": "19+",
+    "hours": "4 pm – 3 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Arcade",
+      "Cocktails"
+    ],
+    "genres": [],
+    "ticketUrl": "https://gretabar.com/vancouver/",
+    "website": "https://gretabar.com/vancouver/",
+    "instagram": null,
+    "sources": [
+      "https://gretabar.com/vancouver/"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "alibi-room",
+    "name": "The Alibi Room",
+    "area": "Gastown",
+    "address": "157 Alexander St",
+    "skytrain": null,
+    "ageLimit": null,
+    "hours": "4 pm – midnight",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Craft beer",
+      "Pub"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://alibi.ca/",
+    "instagram": null,
+    "sources": [
+      "https://alibi.ca/",
+      "https://alibi.ca/contact-us/"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "the-pint",
+    "name": "The Pint",
+    "area": "Gastown",
+    "address": "455 Abbott St",
+    "skytrain": "Stadium–Chinatown",
+    "ageLimit": null,
+    "hours": "3 pm – 3 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Sports bar",
+      "Dance floor",
+      "DJs"
+    ],
+    "genres": [
+      "Hip-hop",
+      "R&B",
+      "Pop"
+    ],
+    "ticketUrl": null,
+    "website": "https://vancouver.thepint.ca/weekend-late-nights-downtown-vancouver-bar/",
+    "instagram": null,
+    "sources": [
+      "https://vancouver.thepint.ca/weekend-late-nights-downtown-vancouver-bar/",
+      "https://vancouver.thepint.ca/contact/",
+      "https://vanpubs.travelcompass.org/barinfo/Pint%20Public%20House%2C%20The/786"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "hello-goodbye",
+    "name": "Hello Goodbye",
+    "area": "Yaletown",
+    "address": "1120 Hamilton St",
+    "skytrain": "Yaletown–Roundhouse",
+    "ageLimit": null,
+    "hours": "10 pm – 3 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Speakeasy",
+      "DJs",
+      "Lounge"
+    ],
+    "genres": [
+      "Hip-hop",
+      "House",
+      "R&B",
+      "Amapiano",
+      "Latin",
+      "Top 40"
+    ],
+    "ticketUrl": "https://www.hellogoodbyebar.com/",
+    "website": "https://www.hellogoodbyebar.com/",
+    "instagram": null,
+    "sources": [
+      "https://www.hellogoodbyebar.com/"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "the-parlour",
+    "name": "The Parlour",
+    "area": "Yaletown",
+    "address": "1011 Hamilton St",
+    "skytrain": "Yaletown–Roundhouse",
+    "ageLimit": null,
+    "hours": "Noon – 2 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": 18,
+    "cocktailMax": 19,
+    "menuNote": "Regular 2 oz cocktails in the Vancouver section",
+    "menuUrl": "https://theparlourrestaurants.com/vancouver-menu/",
+    "vibes": [
+      "Cocktails",
+      "Restaurant"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://theparlourrestaurants.com/contact/",
+    "instagram": null,
+    "sources": [
+      "https://theparlourrestaurants.com/contact/",
+      "https://theparlourrestaurants.com/reservations-yaletown/",
+      "https://theparlourrestaurants.com/vancouver-menu/"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "yaletown-brewing",
+    "name": "Yaletown Brewing Co.",
+    "area": "Yaletown",
+    "address": "1111 Mainland St",
+    "skytrain": "Yaletown–Roundhouse",
+    "ageLimit": null,
+    "hours": "Fri 11:30 am – 2 am · Sat 10 am – 3 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": 9.5,
+    "beerMax": 9.5,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": "16 oz flagship 604 Lager and Roundhouse Wheat",
+    "menuUrl": "https://yaletownbrewing.com/drink-menu/",
+    "vibes": [
+      "Brewpub",
+      "DJs"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://yaletownbrewing.com/",
+    "instagram": null,
+    "sources": [
+      "https://yaletownbrewing.com/",
+      "https://yaletownbrewing.com/drink-menu/"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "banter-room",
+    "name": "Banter Room",
+    "area": "Yaletown",
+    "address": "1039 Mainland St",
+    "skytrain": "Yaletown–Roundhouse",
+    "ageLimit": null,
+    "hours": "Fri 11:30 am · Sat 11 am – late",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": 16,
+    "cocktailMax": 18,
+    "menuNote": "Stemmed Sippers only. Excludes specials and sharing sizes.",
+    "menuUrl": "https://www.banterroom.com/menu",
+    "vibes": [
+      "Cocktails",
+      "Restaurant"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://www.banterroom.com/",
+    "instagram": null,
+    "sources": [
+      "https://www.banterroom.com/",
+      "https://www.banterroom.com/faqs",
+      "https://www.banterroom.com/menu"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "bartholomew",
+    "name": "Bartholomew",
+    "area": "Yaletown",
+    "address": "1026 Mainland St",
+    "skytrain": "Yaletown–Roundhouse",
+    "ageLimit": null,
+    "hours": "5 pm – 1 am",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Cocktails",
+      "Wine bar"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://www.bartholomewbar.com/",
+    "instagram": null,
+    "sources": [
+      "https://www.bartholomewbar.com/",
+      "https://vanpubs.travelcompass.org/desktop/barinfo/Bartholomew/681"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  },
+  {
+    "id": "westoak",
+    "name": "WestOak",
+    "area": "Yaletown",
+    "address": "1035 Mainland St",
+    "skytrain": "Yaletown–Roundhouse",
+    "ageLimit": null,
+    "hours": "Dinner 3 pm – late",
+    "dressCode": null,
+    "door": null,
+    "beerMin": null,
+    "beerMax": null,
+    "cocktailMin": null,
+    "cocktailMax": null,
+    "menuNote": null,
+    "menuUrl": null,
+    "vibes": [
+      "Restaurant",
+      "Open kitchen"
+    ],
+    "genres": [],
+    "ticketUrl": null,
+    "website": "https://westoakrestaurant.com/pages/contact",
+    "instagram": null,
+    "sources": [
+      "https://westoakrestaurant.com/pages/contact"
+    ],
+    "lastVerified": "2026-12-27",
+    "featured": false
+  }
+]

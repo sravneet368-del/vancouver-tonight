@@ -3,6 +3,8 @@ export const site = {
   description:
     'Friday and Saturday nightlife in Granville, Gastown and Yaletown. Compare cover, music, drinks and the door.',
   currency: 'CAD',
+  stationMap:
+    'https://www.translink.ca/-/media/translink/documents/schedules-and-maps/transit-system-maps/regional-maps/2025/january/cc_2025-01.pdf',
   nightBus: 'https://www.translink.ca/nightbus',
   tripPlanner: 'https://www.translink.ca/trip-planner',
 } as const
