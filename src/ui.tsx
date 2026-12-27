@@ -192,7 +192,7 @@ export function FavButton({ venue }: { venue: Venue }) {
   const saved = account.favourites.includes(venue.id)
   async function toggle() {
     if (!account.user) {
-      navigate(signInPath(pathname + search))
+      navigate(signInPath(pathname + search), { state: { save: venue.id } })
       return
     }
     setBusy(true)

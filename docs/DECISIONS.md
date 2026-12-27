@@ -63,3 +63,7 @@
 - Verified a full 40-row paste and save with one API write and an isolated Wrangler database. Five clearly synthetic slots exist only inside that test store. A bad final row rejects the entire batch before any write. Leave saved cells disabled during a request and prevent edits on a failed load.
 - Highlight the invalid venue, accept keyboard entry of other weekend dates and show separate venue-profile and nightly TBC lists. Warn on an in-app link or page unload with an unsaved nightly batch. An in-memory draft is still temporary. Save before using browser history or switching devices.
 - Each moderation decision must match the submission timestamp the curator saw and still be eligible for review. Editing a report invalidates the earlier decision even if both writes occur in one millisecond. A changed report must be read again.
+
+## Guest bookmark
+
+- A guest who taps a bookmark sees the selected venue in the sign-in explanation. Complete just that bookmark after the 19+ confirmation and successful sign-in. A plain sign-in has no side effect on saved places. Use route state for local sign-in and a one-use, same-tab return path and venue ID for Google. The server still derives the owner from its session.

@@ -236,3 +236,22 @@ test('an expired shared link keeps its original date and hides all nightly facts
   await page.getByRole('link', { name: 'View the current lineup' }).click()
   await expect(page.getByRole('article')).toHaveCount(35)
 })
+
+test('bookmark from guest mode returns to the guide and saves the requested venue exactly once', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.getByRole('searchbox').fill('The Roxy')
+  await page.getByRole('button', { name: 'Save The Roxy', exact: true }).click()
+  await expect(page.getByText('Sign in to save The Roxy to your shortlist.')).toBeVisible()
+  await page.getByRole('button', { name: 'Continue as demo user' }).click()
+  await expect(page.getByRole('alert')).toHaveText(/19/)
+  await page.getByRole('checkbox').check()
+  await page.getByRole('button', { name: 'Continue as demo user' }).click()
+  await expect(page.getByRole('button', { name: 'Unsave The Roxy', exact: true })).toBeVisible()
+  await expect(page.getByRole('searchbox')).toHaveValue('The Roxy')
+  await nav(page, 'Saved').click()
+  await expect(page.getByRole('article')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Unsave The Roxy', exact: true }).click()
+  await expect(page.getByText('No saved venues yet')).toBeVisible()
+})

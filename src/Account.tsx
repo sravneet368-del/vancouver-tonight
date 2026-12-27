@@ -14,7 +14,7 @@ import { site } from '../shared/config.ts'
 import { canReport, vancouver } from '../shared/time.ts'
 import type { Report } from '../shared/types.ts'
 import { useApp } from './context'
-import { errorText } from './api'
+import { errorText, saveOnReturn } from './api'
 import { Skyline, Poster } from './Art'
 import { Action, Back, currency, dateLabel, nextPath, Notice, Sample, Sheet, venueLink } from './ui'
 
@@ -22,13 +22,17 @@ export function SignIn() {
   const { account, guide, mutate, refreshMe, notify, offline } = useApp()
   const [age, setAge] = useState(false)
   const [busy, setBusy] = useState(false)
-  const { search } = useLocation()
+  const { search, state } = useLocation()
+  const pick = guide.venues.find((v) => v.id === state?.save)
   const query = new URLSearchParams(search)
   const [error, setError] = useState(
     query.get('signin') === 'failed' ? 'Sign-in didn’t finish. Try again or keep browsing.' : '',
   )
   const next = nextPath(query.get('next'))
-  if (account.user) return <Navigate to={account.user.role==='admin' && !query.has('next')?'/admin':next} replace />
+  if (account.user && !busy)
+    return (
+      <Navigate to={account.user.role === 'admin' && !query.has('next') ? '/admin' : next} replace />
+    )
   async function signIn(role?: 'user' | 'admin') {
     if (!age) {
       setError('Confirm you’re at least 19 to sign in.')
@@ -44,10 +48,18 @@ export function SignIn() {
           throw new Error(
             'Use the HTTPS demo in Safari, or open localhost in Chrome with cookies enabled.',
           )
-        notify(role === 'admin' ? 'Signed in as demo admin' : 'Signed in as demo user')
+        notify(
+          pick
+            ? await saveOnReturn(pick, me, refreshMe)
+            : role === 'admin'
+              ? 'Signed in as demo admin'
+              : 'Signed in as demo user',
+        )
       } else {
-        sessionStorage.setItem('signin-next', next)
         const result = await mutate<{ url: string }>('auth/google', 'POST', { ageConfirmed: true })
+        sessionStorage.setItem('signin-next', next)
+        if (pick) sessionStorage.setItem('signin-save', pick.id)
+        else sessionStorage.removeItem('signin-save')
         window.location.assign(result.url)
       }
     } catch (e) {
@@ -63,7 +75,11 @@ export function SignIn() {
       <h1 className="page-title">
         Sign in<span>.</span>
       </h1>
-      <p className="intro">Save your picks, share a night out and help others decide where to go.</p>
+      <p className="intro">
+        {pick
+          ? 'Sign in to save ' + pick.name + ' to your shortlist.'
+          : 'Save your picks, share a night out and help others decide where to go.'}
+      </p>
       <div className="panel controls">
         {guide.demo && (
           <div className="demo-copy">
@@ -127,7 +143,7 @@ export function AccountPage() {
       if (type === 'logout' || (type === 'delete' && remove === 'account'))
         navigate('/', { replace: true })
       await refreshMe()
-      if (type === 'delete' && remove!=='account') await refreshGuide()
+      if (type === 'delete' && remove !== 'account') await refreshGuide()
       notify(
         type === 'name'
           ? 'Name saved'

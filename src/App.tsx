@@ -5,7 +5,7 @@ import { site } from '../shared/config.ts'
 import { addDays, isNight, shortDate, weekend } from '../shared/time.ts'
 import { afterHours, cardsFor, initial, type Filters } from '../shared/catalog.ts'
 import type { Account, Guide } from '../shared/types.ts'
-import { ApiError, errorText, getGuide, guest, read, write } from './api'
+import { ApiError, errorText, getGuide, guest, read, saveOnReturn, write } from './api'
 import { AppContext, type Store } from './context'
 import { Logo } from './Art'
 import { Demo, Empty, Loading, nextPath } from './ui'
@@ -137,13 +137,17 @@ export default function App() {
     return () => window.removeEventListener('scroll', remember)
   }, [key, !!guide, navigation])
   useEffect(() => {
-    if (new URLSearchParams(search).get('signin') === 'ok' && account.user) {
+    if (new URLSearchParams(search).get('signin') === 'ok' && account.user && guide) {
       const destination = nextPath(sessionStorage.getItem('signin-next'))
+      const requested = sessionStorage.getItem('signin-save')
+      const pick = guide.venues.find((v) => v.id === requested)
       sessionStorage.removeItem('signin-next')
+      sessionStorage.removeItem('signin-save')
       navigate(destination, { replace: true })
-      notify('Signed in')
+      if (pick) void saveOnReturn(pick, account, refreshMe).then(notify)
+      else notify('Signed in')
     }
-  }, [search, account.user, navigate, notify])
+  }, [search, account, guide, navigate, notify, refreshMe])
   const mutate: Store['mutate'] = async (path, method, input = {}) => {
     if (offline) throw new Error('Reconnect to make changes.')
     try {

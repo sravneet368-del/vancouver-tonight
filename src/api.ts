@@ -1,4 +1,4 @@
-import type { Account, Guide } from '../shared/types.ts'
+import type { Account, Guide, Venue } from '../shared/types.ts'
 
 export class ApiError extends Error {
   status: number
@@ -48,6 +48,18 @@ export function write<T = unknown>(
     },
     body: JSON.stringify(data),
   }).then((r) => r.json())
+}
+// Only complete a bookmark the visitor explicitly requested before signing in.
+export async function saveOnReturn(venue: Venue, me: Account, refresh: () => Promise<Account>) {
+  try {
+    if (!me.favourites.includes(venue.id)) {
+      await write('favourites/' + venue.id, 'PUT', {}, me.csrf)
+      await refresh()
+    }
+    return venue.name + ' saved'
+  } catch {
+    return 'Signed in. Tap the bookmark again to retry saving.'
+  }
 }
 export const guest: Account = { user: null, csrf: null, reports: [], favourites: [], demo: false }
 export const errorText = (e: unknown) =>
