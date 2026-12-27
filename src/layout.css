@@ -1,5 +1,11 @@
 /* The app wordmark and bottom navigation share one set of links on all screens. */
+html {
+  scroll-padding-block: calc(82px + env(safe-area-inset-top)) calc(var(--nav) + 10px);
+}
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   border-bottom: 1px solid #25262a;
   background: var(--bg);
 }

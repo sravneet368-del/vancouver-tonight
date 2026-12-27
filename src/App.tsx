@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, lazy, Suspense } fro
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router'
 import { Bookmark, Compass, Info, ShieldCheck, UserRound, WifiOff, X } from 'lucide-react'
 import { site } from '../shared/config.ts'
-import { addDays, isNight, shortDate, weekend } from '../shared/time.ts'
+import { addDays, isNight, stamp, weekend } from '../shared/time.ts'
 import { afterHours, cardsFor, initial, type Filters } from '../shared/catalog.ts'
 import type { Account, Guide } from '../shared/types.ts'
 import { ApiError, errorText, getGuide, guest, read, saveOnReturn, write } from './api'
@@ -205,7 +205,7 @@ export default function App() {
             {offline && (
               <div className="offline" role="status">
                 <WifiOff size={18} />
-                Offline · Saved {shortDate(guide.friday)} weekend. Live details TBC.{' '}
+                Offline · Saved {stamp(guide.now)}. Live details TBC.{' '}
                 <button className="text-button" onClick={refresh}>
                   Retry
                 </button>

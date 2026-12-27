@@ -84,3 +84,7 @@
 - Budget 110 curator minutes per week. Thursday is the first pass and Friday at 6 pm is the main manual update. No automatic publication or outreach. Keep all launch material in a draft state.
 - Treat the return threshold conservatively. Both weekend 2 and weekend 3 must reach 30% of the same original cohort. Use genuine approved reports, deduplicated interest and distinct venues replying. Require all continuation targets together and all three kill conditions together. A missing measure is unknown. Use owner review for the middle range.
 - A voluntary code tally can supply a lower bound for an invited group. It cannot establish a low public visitor count. Decide the measurement plan before the pilot. Use no undisclosed tracking, private attendee list or paid tooling.
+
+## Demo clarity
+
+- Pin the header so the local badge stays visible even at the end of 35 cards. Show the actual cached guide timestamp on a disconnected visit. Run Chromium against the bottom of the list as well as the initial screen.

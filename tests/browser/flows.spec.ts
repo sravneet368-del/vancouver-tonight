@@ -6,6 +6,9 @@ test('guest search, night switch, filters with explicit unknowns, saved gate and
   page,
 }) => {
   await page.goto('/')
+  await page.getByRole('article').last().scrollIntoViewIfNeeded()
+  await expect(page.getByText('Demo data')).toBeInViewport()
+  await page.evaluate(() => window.scrollTo(0, 0))
   const search = page.getByRole('searchbox')
   await search.fill('roxy')
   await expect(page.getByRole('article')).toHaveCount(1)
