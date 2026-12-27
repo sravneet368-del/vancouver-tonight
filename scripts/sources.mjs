@@ -9,14 +9,41 @@ const cost = (low, high) =>
     : low === high
       ? '$' + low.toFixed(2)
       : '$' + low.toFixed(2) + '–' + high.toFixed(2)
-const count = (field) => venues.filter((v) => v[field] != null).length
+const count = (field) =>
+  venues.filter((v) => (Array.isArray(v[field]) ? v[field].length : v[field] != null)).length
+const coverage = [
+  ['Name, address and verification date', 'lastVerified'],
+  ['Website', 'website'],
+  ['Editorial vibe tags', 'vibes'],
+  ['Approximate SkyTrain suggestion', 'skytrain'],
+  ['Usual hours', 'hours'],
+  ['Usual genres', 'genres'],
+  ['Age policy', 'ageLimit'],
+  ['Door label', 'door'],
+  ['Dress code', 'dressCode'],
+  ['Ticket or guestlist link', 'ticketUrl'],
+  ['Official Instagram link', 'instagram'],
+  ['Regular beer selection', 'beerMin'],
+  ['Regular cocktail selection', 'cocktailMin'],
+  ['At least one drink price', 'menuUrl'],
+]
 const link = (url) => '[' + new URL(url).hostname.replace(/^www\./, '') + '](' + url + ')'
 const text = [
   '# Venue evidence register',
   '',
-  'Regenerate with `npm run sources` after a seed change. All dates are ISO calendar dates in Vancouver. These public pages were reviewed individually. A directory entry confirms a location, not that it will be open for a particular event.',
+  'Regenerate with `npm run sources` after a seed change. All dates are ISO calendar dates in Vancouver. These public pages were reviewed individually. A directory entry supports an address. Check a dated listing before relying on tonight’s hours.',
   '',
   `The seed contains **${venues.length} verified venue names and addresses**. ${count('hours')} have typical weekend hours, ${count('beerMin')} beer examples and ${count('cocktailMin')} cocktail examples from ${count('menuUrl')} menus. The production seed has **zero tonight claims**. Missing tonight rows mean TBC for every night field, including act, genre, door charge, free-before terms, hours, queue and verdict.`,
+  '',
+  '## Coverage by field',
+  '',
+  '| Profile field | Populated | TBC or absent |',
+  '| --- | ---: | ---: |',
+  ...coverage.map(
+    ([title, field]) => `| ${title} | ${count(field)} | ${venues.length - count(field)} |`,
+  ),
+  '',
+  'The counts include editorial descriptions and approximate station suggestions, as described below. The dated venue sources are separate from the illustrative reports.',
   '',
   '## How to read these records',
   '',
@@ -29,7 +56,7 @@ const text = [
     ') and [NightBus](' +
     site.nightBus +
     ') before travel. No last-train promises.',
-  '- A door label summarizes published dress guidance, never a claim about individual admission. Unclear fields are TBC. See the links for dress exceptions.',
+  '- A door label summarizes published dress guidance. Admission is up to the venue. Unclear fields are TBC. See the links for dress exceptions.',
   '',
   ...[...new Set(venues.map((v) => v.area))].flatMap((area) => {
     const group = venues.filter((v) => v.area === area)
@@ -53,6 +80,11 @@ const text = [
             (v.genres.join(', ') || 'TBC') +
             '<br>' +
             v.sources.map(link).join(' · ') +
+            '<br>' +
+            (v.website ? '[Website](' + v.website + ')' : 'Website TBC') +
+            (v.instagram ? ' · [Instagram](' + v.instagram + ')' : '') +
+            '<br>' +
+            (v.ticketUrl ? '[Tickets or guestlist](' + v.ticketUrl + ')' : 'Ticket link TBC') +
             (notes[v.id] ? '<br>' + notes[v.id] : ''),
           (v.hours ?? 'TBC') +
             '<br>Venue age · ' +
@@ -74,7 +106,7 @@ const text = [
   }),
   '## Local examples only',
   '',
-  'Three sample editorial verdicts illustrate the interface. Dated source material is used only when the seeded night is 2026-12-26, checked 2026-12-27 during the same operating night. See [the event listing for Gorg-O-Mish](https://ra.co/events/2604198) and [the dated Twelve West listing](https://app.discotech.me/events/38152266-saturdays-at-twelve-west). A conditional waiver does not establish what someone arriving later will pay. For other dates the sample picks keep only profile-based editorial copy. No cover is assumed. Historical SAMPLE survey answers are simulated examples, never quoted venue prices. All examples live in `data/samples.ts`.',
+  'Three sample editorial verdicts illustrate the interface. Dated source material is used only when the seeded night is 2026-12-26, checked 2026-12-27 during the same operating night. See [the event listing for Gorg-O-Mish](https://ra.co/events/2604198) and [the dated Twelve West listing](https://app.discotech.me/events/38152266-saturdays-at-twelve-west). A conditional waiver does not establish what someone arriving later will pay. For other dates the sample picks keep only profile-based editorial copy. No cover is assumed. Historical SAMPLE survey answers are simulated examples. They cannot establish a venue price. All examples live in `data/samples.ts`.',
   '',
   '## Left out during the timebox',
   '',

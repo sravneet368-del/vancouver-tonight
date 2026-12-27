@@ -28,7 +28,7 @@ required = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"]`,
     .replace('database_id = "local-only"', `database_id = "${databaseId}"`)
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     if (process.argv.length !== 4) throw Error('Use npm run config:production -- D1_UUID HTTPS_ORIGIN')
     const config = productionConfig(process.argv[2], process.argv[3])

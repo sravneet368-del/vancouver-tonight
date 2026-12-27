@@ -46,7 +46,7 @@ export function seed(mode: 'local' | 'production' | 'clean', now = Date.now()) {
   return sql.join('\n') + '\n'
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const mode = process.argv[2]?.slice(2)
   if (mode !== 'local' && mode !== 'clean' && mode !== 'production')
     throw Error('Use --local, --clean or --production.')

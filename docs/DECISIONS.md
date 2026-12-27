@@ -88,3 +88,10 @@
 ## Demo clarity
 
 - Pin the header so the local badge stays visible even at the end of 35 cards. Show the actual cached guide timestamp on a disconnected visit. Run Chromium against the bottom of the list as well as the initial screen.
+
+## Handoff checks
+
+- Use a personal-only Wrangler shell function with an isolated home in the future launch instructions. Set both secrets at the first deployment. Capture only the first-party app screenshots. The [Vite build](https://vite.dev/config/build-options#build-license) emits package licence notices. Include the two locally installed font notices separately because CSS font assets are outside that JavaScript list.
+- Generate field coverage and per-venue website and ticket links with the register. Keep counts reproducible from the same JSON. Let the seed and production-config helpers be imported from a Node REPL without running the CLI actions.
+- Verified a clean local clone, cached dependency install and a second independent Wrangler D1 store. The venue-only seed ran twice and kept 35 venues and zero user or night data. Local examples and their removal were then checked in the same isolated store.
+- Confirmed the personal GitHub CLI identity and created the requested private repository. Verified private visibility while it was still empty. No deployment, outreach, sign-in as the owner, cloud database, OAuth client or paid resource was used.

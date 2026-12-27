@@ -409,6 +409,15 @@ export function About() {
           There are no affiliate arrangements in this pilot. We’ll label any future paid links here and
           beside the link.
         </p>
+        <p className="small">
+          <a className="inline-link" href="/licenses.txt" target="_blank" rel="noreferrer">
+            App licences
+          </a>
+          {' · '}
+          <a className="inline-link" href="/font-licenses.txt" target="_blank" rel="noreferrer">
+            Font licences
+          </a>
+        </p>
       </section>
     </div>
   )

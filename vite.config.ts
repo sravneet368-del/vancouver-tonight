@@ -15,6 +15,15 @@ export default defineConfig({
       },
       generateBundle(_, bundle) {
         const svg = readFileSync('public/icon.svg')
+        // CSS font URLs are outside Vite's JavaScript license inventory.
+        const fontLicenses = ['archivo', 'dm-sans'].map((name) =>
+          readFileSync('node_modules/@fontsource-variable/' + name + '/LICENSE', 'utf8'),
+        )
+        this.emitFile({
+          type: 'asset',
+          fileName: 'font-licenses.txt',
+          source: fontLicenses.join('\n\n'),
+        })
         const icons = [192, 512].map((width) => {
           const src = `/icon-${width}.png`
           const image = new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng()
@@ -58,5 +67,5 @@ export default defineConfig({
       },
     },
   ],
-  build: { target: 'es2022', reportCompressedSize: true },
+  build: { target: 'es2022', reportCompressedSize: true, license: { fileName: 'licenses.txt' } },
 })
