@@ -4,6 +4,25 @@ import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
+export function localEnv() {
+  const home = resolve('.local/wrangler-home')
+  mkdirSync(home, { recursive: true })
+  const { PATH, TMPDIR, TERM, LANG, SystemRoot } = process.env
+  return {
+    PATH,
+    TMPDIR,
+    TERM,
+    LANG,
+    SystemRoot,
+    HOME: home,
+    USERPROFILE: home,
+    XDG_CONFIG_HOME: home,
+    WRANGLER_SEND_METRICS: 'false',
+    WRANGLER_LOAD_DOT_ENV: 'false',
+    CI: '1',
+  }
+}
+
 export function local(args) {
   if (
     !args.includes('--local') ||
@@ -12,9 +31,6 @@ export function local(args) {
   ) {
     throw Error('This wrapper runs local D1 or local dev only.')
   }
-  const home = resolve('.local/wrangler-home')
-  mkdirSync(home, { recursive: true })
-  const { PATH, TMPDIR, TERM, LANG, SystemRoot } = process.env
   const sqlFile = args[0] === 'd1' && args[1] === 'execute' && args.includes('--file')
   const result = spawnSync(
     process.execPath,
@@ -22,19 +38,7 @@ export function local(args) {
     {
       stdio: sqlFile ? ['inherit', 'pipe', 'inherit'] : 'inherit',
       encoding: 'utf8',
-      env: {
-        PATH,
-        TMPDIR,
-        TERM,
-        LANG,
-        SystemRoot,
-        HOME: home,
-        USERPROFILE: home,
-        XDG_CONFIG_HOME: home,
-        WRANGLER_SEND_METRICS: 'false',
-        WRANGLER_LOAD_DOT_ENV: 'false',
-        CI: '1',
-      },
+      env: localEnv(),
     },
   )
   if (result.error) throw result.error

@@ -3,7 +3,6 @@ dist/
 .wrangler/
 .dev.vars*
 .env*
-!.env.example
 .local/
 wrangler.production.toml
 *.pem
@@ -27,3 +26,11 @@ exports/
 *secret*.json
 *token*.json
 *.csv
+pilot-*.json
+wrangler.check-*.toml
+playwright/.auth/
+*.pfx
+*client_secret*
+*.env
+*.env.*
+!.env.example

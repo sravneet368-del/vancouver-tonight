@@ -67,3 +67,9 @@
 ## Guest bookmark
 
 - A guest who taps a bookmark sees the selected venue in the sign-in explanation. Complete just that bookmark after the 19+ confirmation and successful sign-in. A plain sign-in has no side effect on saved places. Use route state for local sign-in and a one-use, same-tab return path and venue ID for Google. The server still derives the owner from its session.
+
+## Deployment preparation
+
+- Generate an ignored production config from the local template, validating the D1 UUID and exact Worker subdomain. Declare the two Google inputs as [required secrets](https://developers.cloudflare.com/workers/configuration/secrets/). Keep the exact HTTPS origin as a non-secret config value. Keep preview URLs off.
+- Verified installed Wrangler help, [D1 commands](https://developers.cloudflare.com/d1/cli-commands/), [location hints](https://developers.cloudflare.com/d1/configuration/data-location/), [workers.dev naming](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/), [static asset billing](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) and [limit symptoms](https://developers.cloudflare.com/workers/observability/errors/). A local Wrangler dry run uses a zero UUID, placeholder origin and inert secret values. It compiles and discards the files without uploading or accessing a Cloudflare account.
+- Use an External Google web client for the eventual pilot. The owner must confirm [Audience and Data Access](https://developers.google.com/workspace/guides/configure-oauth-consent), [redirect URIs](https://developers.google.com/workspace/guides/create-credentials) and [branding requirements](https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification) in a personal project. No domain purchase assumed. Stop at any paid or unresolved domain step.
