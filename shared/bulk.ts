@@ -1,6 +1,5 @@
 import type { Night, Venue } from './types.ts'
 import { blankNight, factKeys, nightInput, requireThat } from './validate.ts'
-import { dayOf } from './time.ts'
 
 export const columns = [
   ['act', 'DJ / act'],
@@ -60,7 +59,4 @@ export function missing(n: Night) {
   return columns
     .filter(([key]) => factKeys.some((k) => k === key) && n[key] == null)
     .map(([, title]) => title)
-}
-export function typicalDate(date: string) {
-  return dayOf(date) === 5 ? 'Friday' : 'Saturday'
 }

@@ -230,7 +230,7 @@ export function Music({ card }: { card: Card }) {
   return (
     <span className="music">
       <Music2 size={15} /> {n?.genre ?? 'Genre TBC'}
-      {!n?.genre && v.genres.length > 0 && <span> · Usually {v.genres.slice(0, 2).join(' / ')}</span>}
+      {!n?.genre && v.genres.length > 0 && <span>Usually {v.genres.slice(0, 2).join(' / ')}</span>}
     </span>
   )
 }

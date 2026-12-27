@@ -27,9 +27,8 @@ export function SignIn() {
   const [error, setError] = useState(
     query.get('signin') === 'failed' ? 'Sign-in didn’t finish. Try again or keep browsing.' : '',
   )
-  const navigate = useNavigate()
-  if (account.user) return <Navigate to="/account" replace />
   const next = nextPath(query.get('next'))
+  if (account.user) return <Navigate to={account.user.role==='admin' && !query.has('next')?'/admin':next} replace />
   async function signIn(role?: 'user' | 'admin') {
     if (!age) {
       setError('Confirm you’re at least 19 to sign in.')
@@ -41,8 +40,10 @@ export function SignIn() {
       if (role) {
         await mutate('auth/demo', 'POST', { role, ageConfirmed: true })
         const me = await refreshMe()
-        if (!me.user) throw new Error('Allow secure cookies and open this demo on localhost.')
-        navigate(role === 'admin' && next === '/account' ? '/admin' : next, { replace: true })
+        if (!me.user)
+          throw new Error(
+            'Use the HTTPS demo in Safari, or open localhost in Chrome with cookies enabled.',
+          )
         notify(role === 'admin' ? 'Signed in as demo admin' : 'Signed in as demo user')
       } else {
         sessionStorage.setItem('signin-next', next)
@@ -123,10 +124,10 @@ export function AccountPage() {
       else if (type === 'logout') await mutate('auth/logout', 'POST')
       else if (remove)
         await mutate(remove === 'account' ? 'me' : 'reports/' + remove.id, 'DELETE', { confirm: true })
-      await refreshMe()
-      if (type === 'delete') await refreshGuide()
       if (type === 'logout' || (type === 'delete' && remove === 'account'))
         navigate('/', { replace: true })
+      await refreshMe()
+      if (type === 'delete' && remove!=='account') await refreshGuide()
       notify(
         type === 'name'
           ? 'Name saved'

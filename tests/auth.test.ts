@@ -1,4 +1,5 @@
 import test from 'node:test'
+import type { Account } from '../shared/types.ts'
 import assert from 'node:assert/strict'
 import { generateKeyPair, SignJWT } from 'jose'
 import { account, authentication, authorize, session } from '../worker/auth.ts'
@@ -39,7 +40,7 @@ test('demo age notice, secure opaque sessions, write protection, expiry and revo
   assert.notEqual(saved.tokenHash, token)
   assert.equal(saved.tokenHash, await digest(token))
   const me = await (await account(request(env, '/api/me', 'GET', null, { Cookie }))).json()
-  assert.equal(me.user.role, 'user')
+  assert.equal((me as Account).user?.role, 'user')
   assert.equal(
     await session(request(env, '/api/me', 'GET', null, { Cookie }, Number(saved.expiresAt))),
     null,
@@ -52,11 +53,11 @@ test('demo age notice, secure opaque sessions, write protection, expiry and revo
     { 'X-VT-Request': '' },
     { 'Sec-Fetch-Site': 'cross-site' },
     { 'Content-Type': 'text/plain' },
-  ]) {
+  ] as Record<string, string>[]) {
     assert.throws(() => guardWrite(request(env, '/api/me', 'PATCH', null, headers)))
   }
   const logout = await authentication(
-    request(env, '/api/auth/logout', 'POST', null, { Cookie, 'X-VT-CSRF': me.csrf }),
+    request(env, '/api/auth/logout', 'POST', null, { Cookie, 'X-VT-CSRF': (me as Account).csrf! }),
   )
   assert.match(logout.headers.get('Set-Cookie')!, /Max-Age=0/)
   assert.equal(await session(request(env, '/api/me', 'GET', null, { Cookie })), null)
@@ -84,7 +85,7 @@ test('offline Google flow verifies signature, nonce, subject, audience, issuer, 
     request(env, '/api/auth/google', 'POST', { ageConfirmed: true }),
     provider,
   )
-  const params = new URL((await start.json()).url).searchParams
+  const params = new URL(((await start.json()) as { url: string }).url).searchParams
   challenge = params.get('code_challenge')!
   assert.equal(params.get('scope'), 'openid email')
   assert.equal(params.get('code_challenge_method'), 'S256')

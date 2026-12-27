@@ -4,7 +4,7 @@ import { handle } from '../worker/index.ts'
 import { blankNight } from '../shared/validate.ts'
 import { database, appOrigin, request, now } from './db.ts'
 import { csvCell } from '../worker/admin.ts'
-import type { Account } from '../shared/types.ts'
+import type { Account, Guide, PublicReport, Queues, Night } from '../shared/types.ts'
 
 const report = {
   night: '2026-12-26',
@@ -40,7 +40,12 @@ function setup(production = false) {
       const ctx = request(env, '/api/' + path, method, data, { ...headers, ...overrides }, at)
       return handle(ctx.request, env, undefined, at)
     }
-    async function get(path: string) {
+    function get(path: 'me'): Promise<Account>
+    function get(path: 'guide' | 'admin/export?format=json'): Promise<Guide>
+    function get(path: 'admin/queue'): Promise<Queues>
+    function get(path: `venues/${string}/reports`): Promise<PublicReport[]>
+    function get(path: string): Promise<Night[]>
+    async function get(path: string): Promise<unknown> {
       const r = await send(path)
       assert.equal(r.status, 200, path)
       return r.json()
@@ -90,6 +95,8 @@ test('guest and member denied every admin operation, role changes take effect im
   await admin.login('admin')
   for (const [path, method] of [
     ['queue', 'GET'],
+    ['guide', 'GET'],
+    ['venues/the-pint', 'POST'],
     ['export?format=csv', 'GET'],
     ['nights', 'GET'],
     ['nights', 'PUT'],
@@ -120,7 +127,7 @@ test('one editable report per night, pending on change, owner checks, moderation
     userId: 'demo-admin',
   })
   assert.equal(created.status, 201)
-  const { id } = await created.json()
+  const { id } = (await created.json()) as { id: string }
   assert.equal((await user.send('reports', 'POST', report)).status, 409)
   assert.equal((await user.get('me')).reports[0].status, 'pending')
   assert.equal((await guest.get('venues/the-moose/reports')).length, 1)
@@ -160,12 +167,14 @@ test('favourites, display names, claims queue, write limits, CSRF and deletion a
   const profile = await user.send('me', 'PATCH', { displayName: 'Updated', role: 'admin' })
   assert.equal(profile.status, 200)
   const me = await user.get('me')
+  assert.ok(me.user)
   assert.equal(me.user.role, 'user')
   assert.equal(me.user.displayName, 'Updated')
   await user.send('waitlist', 'POST', { email: me.user.email })
   for (let i = 0; i < 3; i++) assert.equal((await user.send('claims', 'POST', claim)).status, 201)
   assert.equal((await user.send('claims', 'POST', claim)).status, 429)
   const next = (await admin.get('admin/queue')).claims.find((c: { sample: boolean }) => !c.sample)
+  assert.ok(next)
   assert.equal((await admin.send('admin/claims/' + next.id, 'PUT', { status: 'resolved' })).status, 200)
   assert.equal((await admin.get('admin/queue')).claims.length, 3)
   await user.send('reports', 'POST', report)
@@ -179,7 +188,7 @@ test('favourites, display names, claims queue, write limits, CSRF and deletion a
       0,
     )
   assert.equal(db.prepare('SELECT count(*) AS n FROM waitlist').get()!.n, 0)
-  assert.equal((await admin.get('me')).user.role, 'admin')
+  assert.equal((await admin.get('me')).user?.role, 'admin')
 })
 test('report attempts are capped per hour even across venues or duplicate attempts', async () => {
   const { user } = setup()
@@ -214,10 +223,11 @@ test('admin atomic bulk update, safe copy, venue editor, featured flag and priva
   assert.equal((await put({ ...entry, venueId: venue.id })).status, 200)
   const copy = () => admin.send('admin/copy', 'POST', { date: entry.date })
   await copy()
-  assert.equal((await (await copy()).json()).copied, 0)
+  assert.equal(((await (await copy()).json()) as { copied: number }).copied, 0)
   const rows = await admin.get('admin/nights?date=' + entry.date)
-  assert.equal(rows.find((r: { venueId: string }) => r.venueId === venue.id).cover, 0)
+  assert.equal(rows.find((r: { venueId: string }) => r.venueId === venue.id)?.cover, 0)
   const copied = rows.find((r: { venueId: string }) => r.venueId === group[1].venueId)
+  assert.ok(copied)
   assert.equal(copied.cover, null)
   assert.equal(copied.verdict, null)
   assert.equal(copied.sourceUrl, null)

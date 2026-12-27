@@ -2,6 +2,6 @@ package-lock.json
 dist
 .wrangler
 .local
-data/
+data/*.json
 docs/
 node_modules/

@@ -46,3 +46,9 @@
 
 - Give moderators a separate report and claim inbox, with flagged comments first. A compact editable table on desktop and expanding rows on phones share a single validated batch. Pasted tab-separated rows replace complete rows only after review. A last-week copy only prepares empty rows. Keep data in memory when switching admin sections and prompt on browser unload with pending work.
 - Add a protected venue-create action with duplicate detection, in addition to editing. Refresh the curator view without the public edge cache after writes. Label feature placement wherever the public sees it. Queue review stays separate from editing a venue, including any proposed corrections.
+
+## Browser and layout checks
+
+- Use Playwright with fresh isolated local D1 stores for Chromium, Firefox and WebKit. Exercise the offline service worker and automated accessibility rules in Chromium. Keep the latter separate from manual visual inspection. Include a narrow 320px viewport through 1920px in the layout checks.
+- WebKit would not persist the required Secure cookie over loopback HTTP here. Retained cookie protections and added a local-only HTTPS command for that engine. Ignore the temporary certificate only inside the WebKit test context.
+- Fixed a demo admin redirect race by finishing the sign-in action before routing. Preload an anonymous snapshot at service-worker installation for first-visit offline use. Keep the skyline inside its container at every width and use static text for desktop editor row labels. Review the 390px form with the submission control in view.

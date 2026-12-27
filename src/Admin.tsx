@@ -679,7 +679,11 @@ function Tonight({ checklist, finishCheck }: { checklist: boolean; finishCheck: 
                   key={v.id}
                 >
                   <div className="edit-title">
+                    <span className="row-label">
+                      {v.name} {n.sample && <Sample />}
+                    </span>
                     <button
+                      className="row-expand"
                       type="button"
                       aria-expanded={expanded}
                       onClick={() => setSelected(expanded ? '' : v.id)}

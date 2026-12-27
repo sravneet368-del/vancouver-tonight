@@ -5,7 +5,17 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(version)
-      .then((cache) => cache.addAll(shell))
+      .then(async (cache) => {
+        await cache.addAll(shell)
+        // Cover a phone going offline after just one visit, before we took control.
+        try {
+          const response = await fetch('/api/guide', { credentials: 'omit' })
+          if (response.ok && response.headers.get('Content-Type')?.includes('application/json'))
+            await cache.put('/api/guide', response)
+        } catch {
+          /* the shell still works without an initial snapshot */
+        }
+      })
       .then(() => self.skipWaiting()),
   )
 })
@@ -25,6 +35,15 @@ self.addEventListener('fetch', (event) => {
   const request = event.request
   const { origin, pathname } = new URL(request.url)
   if (request.method !== 'GET' || origin !== self.location.origin) return
+  if (pathname === '/api/me') {
+    // Network only. A disconnected device has no authenticated capabilities.
+    event.respondWith(
+      fetch(request).catch(() =>
+        Response.json({ user: null, csrf: null, reports: [], favourites: [], demo: false }),
+      ),
+    )
+    return
+  }
   if (pathname === '/api/guide') {
     event.respondWith(
       (async () => {

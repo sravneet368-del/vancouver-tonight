@@ -52,12 +52,14 @@ export default function App() {
   const [guide, setGuide] = useState<Guide>()
   const [account, setAccount] = useState<Account>(guest)
   const [offline, setOffline] = useState(false)
+  const [ready, setReady] = useState(false)
   const [loadError, setLoadError] = useState('')
   const [flash, setFlash] = useState('')
   const [now, setNow] = useState(Date.now)
   const [filters, setFilters] = useState<Filters>(initial)
   const [sort, setSort] = useState('verdict')
   const [picked, setPicked] = useState('')
+  const home = { filters, setFilters, sort, setSort }
   const { pathname, search, key } = useLocation()
   const navigation = useNavigationType()
   const navigate = useNavigate()
@@ -83,6 +85,7 @@ export default function App() {
     const [browse, auth] = await Promise.allSettled([refreshGuide(), refreshMe()])
     if (browse.status === 'rejected') setLoadError(errorText(browse.reason))
     if (auth.status === 'rejected') setAccount(guest)
+    setReady(true)
   }, [refreshGuide, refreshMe])
   useEffect(() => {
     void refresh()
@@ -170,7 +173,7 @@ export default function App() {
             </button>
           </div>
         )}
-        {!guide ? (
+        {!guide || !ready ? (
           !loadError && <Loading />
         ) : (
           <AppContext.Provider
@@ -202,11 +205,8 @@ export default function App() {
             )}
             <Suspense fallback={<Loading />}>
               <Routes>
-                <Route path="/" element={<Home {...{ filters, setFilters, sort, setSort }} />} />
-                <Route
-                  path="/saved"
-                  element={<Home {...{ filters, setFilters, sort, setSort }} saved />}
-                />
+                <Route path="/" element={<Home {...home} />} />
+                <Route path="/saved" element={<Home {...home} saved />} />
                 <Route path="/venue/:id" element={<VenuePage />} />
                 <Route path="/venue/:id/report" element={<ReportPage />} />
                 <Route path="/venue/:id/claim" element={<ClaimPage />} />

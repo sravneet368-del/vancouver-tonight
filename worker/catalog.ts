@@ -35,7 +35,10 @@ export async function loadGuide(ctx: Context, friday: string, raw = false): Prom
 export async function publicGuide(ctx: Context, execution?: ExecutionContext) {
   const friday = weekend(ctx.now).friday
   // Cache only the anonymous, canonical response. No auth/cookie material in the key or value.
-  const cache = !ctx.demo && execution && typeof caches !== 'undefined' ? caches.default : null
+  const cache =
+    !ctx.demo && execution && typeof caches !== 'undefined'
+      ? (caches as CacheStorage & { default: Cache }).default
+      : null
   const key = ctx.url.origin + '/api/guide?friday=' + friday
   if (cache) {
     const found = await cache.match(key)

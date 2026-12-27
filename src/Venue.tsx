@@ -13,7 +13,7 @@ import {
   UsersRound,
 } from 'lucide-react'
 import { claimLimit, commentLimit, site } from '../shared/config.ts'
-import { addDays, canReport, stamp, vancouver } from '../shared/time.ts'
+import { addDays, canReport, isNight, stamp, vancouver } from '../shared/time.ts'
 import type { Card, PublicReport, Report, Venue } from '../shared/types.ts'
 import { read, errorText } from './api'
 import { useApp } from './context'
@@ -612,14 +612,21 @@ export function ReportPage() {
   if (!card) return <Missing />
   if (!account.user) return <SignInRequired action="share a report" />
   const raw = new URLSearchParams(search).get('date')
-  const night = raw && canReport(raw, now) ? raw : date
-  const preview = guide.demo && night > vancouver(now).date
+  const night = raw && isNight(raw) ? raw : date
+  const preview =
+    guide.demo && night > vancouver(now).date && [guide.friday, addDays(guide.friday, 1)].includes(night)
   const existing = account.reports.find((r) => r.venueId === card.venue.id && r.night === night)
   return (
-    <div className="narrow">
+    <div className="narrow report-page">
       <FeedbackTitle venue={card.venue} date={night} title={existing ? 'Edit report' : 'Add a report'} />
       {canReport(night, now) || preview ? (
-        <ReportForm venue={card.venue} date={night} existing={existing} preview={preview} />
+        <ReportForm
+          key={night + card.venue.id}
+          venue={card.venue}
+          date={night}
+          existing={existing}
+          preview={preview}
+        />
       ) : (
         <Empty
           title="Reporting is closed"

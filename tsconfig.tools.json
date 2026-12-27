@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "@cloudflare/workers-types"],
+    "allowJs": true
+  },
+  "include": ["scripts/*.ts", "data/*.ts", "tests/**/*.ts", "playwright.config.ts", "vite.config.ts"]
+}
