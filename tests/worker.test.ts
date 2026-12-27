@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { seed } from '../scripts/seed.ts'
 import { handle } from '../worker/index.ts'
 import { blankNight } from '../shared/validate.ts'
 import { database, appOrigin, request, now } from './db.ts'
@@ -299,4 +300,35 @@ test('a stale moderation view cannot publish a comment the curator never saw', a
   assert.equal(latest.comment, 'New text')
   assert.equal((await review(latest.submittedAt)).status, 200)
   assert.equal((await review(latest.submittedAt)).status, 409)
+})
+
+test('pilot interest counts a waitlist member with an account once and returns only counts', async () => {
+  const { admin, db } = setup()
+  await admin.login('admin')
+  db.exec(
+    "INSERT INTO users(id,googleSub,email,displayName,createdAt) VALUES ('test-member','fixture','unique@example.invalid','Private',1)",
+  )
+  for (const email of ['unique@example.invalid', 'standalone@example.invalid']) {
+    await admin.send('waitlist', 'POST', { email })
+  }
+  const q = await admin.get('admin/queue')
+  assert.deepEqual(q.totals, { users: 1, waitlist: 2, interest: 2, reports: 0, approved: 0 })
+  assert.doesNotMatch(JSON.stringify(q), /example.invalid|test-member|Private/)
+})
+
+test('a weekday demo rehearsal is explicit, labelled and survives ordinary reseeding', async () => {
+  const { user, db } = setup()
+  await user.login('user')
+  const thursday = Date.parse('2027-01-01T01:00Z')
+  const future = { ...report, night: '2027-01-01' }
+  assert.equal((await user.send('reports', 'POST', future, thursday)).status, 409)
+  assert.equal(
+    (await user.send('reports', 'POST', { ...future, demoPreview: true }, thursday)).status,
+    201,
+  )
+  db.exec(seed('local', thursday))
+  const me = (await (await user.send('me', 'GET', undefined, thursday)).json()) as Account
+  assert.equal(me.reports.length, 1)
+  assert.equal(me.reports[0].sample, true)
+  assert.equal(me.reports[0].status, 'pending')
 })

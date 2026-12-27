@@ -37,6 +37,10 @@ async function queue(ctx: Context) {
     ),
     db.prepare(`SELECT (SELECT count(*) FROM waitlist) AS waitlist,
       (SELECT count(*) FROM users WHERE googleSub IS NOT NULL) AS users,
+      (SELECT count(*) FROM (
+        SELECT email FROM waitlist
+        UNION SELECT email FROM users WHERE googleSub IS NOT NULL
+      )) AS interest,
       (SELECT count(*) FROM reports WHERE sample=0) AS reports,
       (SELECT count(*) FROM reports WHERE status='approved' AND sample=0) AS approved`),
   ])

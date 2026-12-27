@@ -98,6 +98,6 @@ export type Account = {
 export type Queues = {
   reports: (Report & { flags: number })[]
   claims: Claim[]
-  totals: { waitlist: number; users: number; reports: number; approved: number }
+  totals: { waitlist: number; users: number; interest: number; reports: number; approved: number }
 }
 export type Card = { venue: Venue; night: Night | null; summary: Summary | null; stale: boolean }

@@ -922,7 +922,8 @@ function Exports({ queue }: { queue?: Queues }) {
             {queue.totals.reports} · Approved {queue.totals.approved}
           </p>
           <span className="muted small">
-            Accounts exclude demo identities. Report counts exclude sample rows.
+            {queue.totals.interest} distinct emails across waitlist and accounts. Accounts exclude demo
+            identities. Report counts exclude sample rows.
           </span>
         </>
       )}
