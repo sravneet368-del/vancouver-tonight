@@ -29,6 +29,7 @@ export type Venue = {
   featured: boolean
 }
 export type Night = {
+  stale?: boolean
   venueId: string
   date: string
   act: string | null
