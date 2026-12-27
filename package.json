@@ -19,7 +19,8 @@
     "test": "node --test tests/*.test.ts",
     "test:e2e": "playwright test",
     "check": "npm run build && npm test && npm run test:e2e",
-    "sources": "node scripts/sources.mjs"
+    "sources": "node scripts/sources.mjs",
+    "db:production-sql": "node scripts/seed.ts --production"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "6.0.1",

@@ -15,11 +15,13 @@ export function local(args) {
   const home = resolve('.local/wrangler-home')
   mkdirSync(home, { recursive: true })
   const { PATH, TMPDIR, TERM, LANG, SystemRoot } = process.env
+  const sqlFile = args[0] === 'd1' && args[1] === 'execute' && args.includes('--file')
   const result = spawnSync(
     process.execPath,
     [resolve('node_modules/wrangler/bin/wrangler.js'), ...args],
     {
-      stdio: 'inherit',
+      stdio: sqlFile ? ['inherit', 'pipe', 'inherit'] : 'inherit',
+      encoding: 'utf8',
       env: {
         PATH,
         TMPDIR,
@@ -36,7 +38,11 @@ export function local(args) {
     },
   )
   if (result.error) throw result.error
-  if (result.status !== 0) process.exit(result.status ?? 1)
+  if (result.status !== 0) {
+    if (sqlFile) console.error(result.stdout)
+    process.exit(result.status ?? 1)
+  }
+  if (sqlFile) console.log('Applied local SQL file', args[args.indexOf('--file') + 1])
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   local(process.argv.slice(2))
