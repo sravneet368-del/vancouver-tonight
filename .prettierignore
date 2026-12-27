@@ -1,0 +1,7 @@
+package-lock.json
+dist
+.wrangler
+.local
+data/
+docs/
+node_modules/
