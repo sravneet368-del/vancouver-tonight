@@ -17,7 +17,7 @@ import {
 import { areas, doors } from '../shared/config.ts'
 import { columns, importHeader, missing, parseSheet, withField, type Field } from '../shared/bulk.ts'
 import { addDays, isNight, vancouver } from '../shared/time.ts'
-import { blankNight } from '../shared/validate.ts'
+import { blankNight, nightInput } from '../shared/validate.ts'
 import type { Night, Queues, Venue } from '../shared/types.ts'
 import { useApp } from './context'
 import { errorText, read } from './api'
@@ -30,11 +30,11 @@ function Moderation({ queue, reload }: { queue: Queues; reload: () => Promise<vo
   const [kind, setKind] = useState<'reports' | 'claims'>('reports')
   const [working, setWorking] = useState('')
   const [error, setError] = useState('')
-  async function decide(id: string, status: string) {
+  async function decide(id: string, seenAt: number, status: string) {
     setWorking(id)
     setError('')
     try {
-      await mutate('admin/' + kind + '/' + id, 'PUT', { status })
+      await mutate('admin/' + kind + '/' + id, 'PUT', { status, seenAt })
       await Promise.all([reload(), refreshGuide(), refreshMe()])
       notify('Decision saved')
     } catch (err) {
@@ -113,7 +113,7 @@ function Moderation({ queue, reload }: { queue: Queues; reload: () => Promise<vo
                   <button
                     className="btn secondary"
                     disabled={!!working}
-                    onClick={() => decide(item.id, report ? 'rejected' : 'dismissed')}
+                    onClick={() => decide(item.id, item.submittedAt, report ? 'rejected' : 'dismissed')}
                   >
                     <X size={17} />
                     {report ? 'Reject' : 'Dismiss'}
@@ -121,7 +121,7 @@ function Moderation({ queue, reload }: { queue: Queues; reload: () => Promise<vo
                   <button
                     className="btn primary"
                     disabled={!!working}
-                    onClick={() => decide(item.id, report ? 'approved' : 'resolved')}
+                    onClick={() => decide(item.id, item.submittedAt, report ? 'approved' : 'resolved')}
                   >
                     <Check size={17} />
                     {flagged ? 'Keep' : report ? 'Approve' : 'Resolve'}
@@ -417,7 +417,8 @@ function Venues() {
 }
 
 function DateBar({ date, choose }: { date: string; choose: (d: string) => void }) {
-  const { guide } = useApp()
+  const { guide, notify } = useApp()
+  const [typed, setTyped] = useState<string | null>(null)
   return (
     <div className="date-bar">
       {[guide.friday, addDays(guide.friday, 1)].map((d) => (
@@ -428,8 +429,18 @@ function DateBar({ date, choose }: { date: string; choose: (d: string) => void }
       <input
         type="date"
         aria-label="Choose another Friday or Saturday"
-        value={date}
-        onChange={(e) => choose(e.target.value)}
+        value={typed ?? date}
+        onChange={(e) => {
+          const d = e.target.value
+          if (isNight(d)) {
+            setTyped(null)
+            choose(d)
+          } else setTyped(d)
+        }}
+        onBlur={() => {
+          if (typed !== null) notify('Use a Friday or Saturday. Kept ' + dateLabel(date) + '.')
+          setTyped(null)
+        }}
       />
     </div>
   )
@@ -475,6 +486,20 @@ function Cell({
   )
 }
 
+function missingProfile(v: Venue) {
+  return [
+    !v.hours && 'Hours',
+    !v.genres.length && 'Usual genres',
+    !v.vibes.length && 'Vibes',
+    !v.door && 'Door',
+    !v.dressCode && 'Dress code',
+    !v.ageLimit && 'Age policy',
+    !v.skytrain && 'Station',
+    v.beerMin == null && 'Beer',
+    v.cocktailMin == null && 'Cocktails',
+  ].filter(Boolean)
+}
+
 function Tonight({ checklist, finishCheck }: { checklist: boolean; finishCheck: () => void }) {
   const { guide, mutate, now, notify, refreshGuide, date: defaultDate } = useApp()
   const [date, setDate] = useState(defaultDate)
@@ -489,6 +514,9 @@ function Tonight({ checklist, finishCheck }: { checklist: boolean; finishCheck: 
   const [importError, setImportError] = useState('')
   const [selected, setSelected] = useState('')
   const [onlyGaps, setOnlyGaps] = useState(false)
+  const [profileGaps, setProfileGaps] = useState(false)
+  const [editProfile, setEditProfile] = useState<Venue>()
+  const [loadFailed, setLoadFailed] = useState(false)
   const [retry, setRetry] = useState(0)
   const today = vancouver(now).date
   const dirty = Object.keys(drafts).length
@@ -498,12 +526,33 @@ function Tonight({ checklist, finishCheck }: { checklist: boolean; finishCheck: 
       e.preventDefault()
       e.returnValue = true
     }
+    function leaveGuide(e: MouseEvent) {
+      const link = e.target instanceof Element ? e.target.closest('a') : null
+      if (
+        !link ||
+        link.target ||
+        link.hasAttribute('download') ||
+        link.pathname === '/admin' ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.shiftKey ||
+        e.button !== 0
+      )
+        return
+      e.preventDefault()
+      notify('Save or discard your edits in Tonight before leaving.')
+    }
     window.addEventListener('beforeunload', onLeave)
-    return () => window.removeEventListener('beforeunload', onLeave)
-  }, [dirty])
+    document.addEventListener('click', leaveGuide, true)
+    return () => {
+      window.removeEventListener('beforeunload', onLeave)
+      document.removeEventListener('click', leaveGuide, true)
+    }
+  }, [dirty, notify])
   useEffect(() => {
     let live = true
     setLoading(true)
+    setLoadFailed(false)
     setSaved({})
     setError('')
     read<Night[]>('admin/nights?date=' + date)
@@ -511,7 +560,10 @@ function Tonight({ checklist, finishCheck }: { checklist: boolean; finishCheck: 
         if (live) setSaved(Object.fromEntries(rows.map((n) => [n.venueId, n])))
       })
       .catch((e) => {
-        if (live) setError(errorText(e))
+        if (live) {
+          setLoadFailed(true)
+          setError(errorText(e))
+        }
       })
       .finally(() => {
         if (live) setLoading(false)
@@ -536,13 +588,24 @@ function Tonight({ checklist, finishCheck }: { checklist: boolean; finishCheck: 
     return drafts[id] ?? saved[id] ?? blankNight(id, date)
   }
   const change = (n: Night) => setDrafts((prev) => ({ ...prev, [n.venueId]: n }))
-  const gaps = guide.venues.filter((v) => missing(row(v.id)).length > 0)
+  const profiles = checklist && profileGaps
+  const fieldsMissing = (v: Venue) => (profiles ? missingProfile(v) : missing(row(v.id)))
+  const gaps = guide.venues.filter((v) => fieldsMissing(v).length > 0)
   const items = find(checklist || onlyGaps ? gaps : guide.venues, q)
   async function save() {
     setBusy(true)
     setError('')
     try {
       const entries = Object.values(drafts)
+      for (const n of entries) {
+        try {
+          nightInput(n, today, now)
+        } catch (e) {
+          const label = guide.venues.find((v) => v.id === n.venueId)?.name ?? n.venueId
+          editOne(n.venueId)
+          throw new Error(label + ' · ' + errorText(e))
+        }
+      }
       await mutate('admin/nights', 'PUT', { entries })
       setDrafts({})
       setRetry(retry + 1)
@@ -596,14 +659,40 @@ function Tonight({ checklist, finishCheck }: { checklist: boolean; finishCheck: 
   ].join('\n')
   return (
     <>
-      <DateBar date={date} choose={choose} />
+      {checklist && (
+        <div className="switch">
+          <button
+            aria-pressed={!profileGaps}
+            onClick={() => {
+              setProfileGaps(false)
+              setQ('')
+            }}
+          >
+            Night details
+          </button>
+          <button
+            aria-pressed={profileGaps}
+            onClick={() => {
+              setProfileGaps(true)
+              setQ('')
+            }}
+          >
+            Venue profiles
+          </button>
+        </div>
+      )}
+      {!profiles && (
+        <fieldset disabled={busy}>
+          <DateBar date={date} choose={choose} />
+        </fieldset>
+      )}
       <div className="tools spread">
         <Query value={q} change={setQ} />
         {!checklist && (
           <>
             <button
               className="btn secondary"
-              disabled={busy || loading}
+              disabled={busy || loading || loadFailed}
               onClick={() => {
                 setImportError('')
                 setSheet(true)
@@ -612,7 +701,11 @@ function Tonight({ checklist, finishCheck }: { checklist: boolean; finishCheck: 
               <ClipboardPaste size={16} />
               Paste rows
             </button>
-            <button className="btn secondary" disabled={busy || loading || !!dirty} onClick={copy}>
+            <button
+              className="btn secondary"
+              disabled={busy || loading || loadFailed || !!dirty}
+              onClick={copy}
+            >
               <Copy size={16} />
               Copy last week
             </button>
@@ -644,21 +737,25 @@ function Tonight({ checklist, finishCheck }: { checklist: boolean; finishCheck: 
           </button>
         </Notice>
       )}
-      {loading ? (
+      {loadFailed && !profiles ? null : loading ? (
         <Loading />
       ) : !items.length ? (
         <Empty title={q ? 'No matching venues' : 'No outstanding fields'} />
       ) : checklist ? (
         items.map((v) => (
-          <button className="venue-row checklist" key={v.id} onClick={() => editOne(v.id)}>
+          <button
+            className="venue-row checklist"
+            key={v.id}
+            onClick={() => (profiles ? setEditProfile(v) : editOne(v.id))}
+          >
             <span>
-              <strong>{v.name}</strong> <small>{missing(row(v.id)).join(' · ')}</small>
+              <strong>{v.name}</strong> <small>{fieldsMissing(v).join(' · ')}</small>
             </span>
             <ArrowRight size={17} />
           </button>
         ))
       ) : (
-        <div className="table-scroll">
+        <fieldset className="table-scroll" disabled={busy} aria-label="Night entries">
           <div className="edit-table">
             <div className="edit-line edit-head">
               <span>Venue</span>
@@ -712,7 +809,10 @@ function Tonight({ checklist, finishCheck }: { checklist: boolean; finishCheck: 
               )
             })}
           </div>
-        </div>
+        </fieldset>
+      )}
+      {editProfile && (
+        <EditVenue venue={editProfile} create={false} close={() => setEditProfile(undefined)} />
       )}
       {!!dirty && (
         <div className="save-bar">
@@ -727,7 +827,11 @@ function Tonight({ checklist, finishCheck }: { checklist: boolean; finishCheck: 
           >
             Discard
           </button>
-          <button className="btn primary" disabled={busy || loading || dirty > 40} onClick={save}>
+          <button
+            className="btn primary"
+            disabled={busy || loading || loadFailed || dirty > 40}
+            onClick={save}
+          >
             Save all
           </button>
         </div>
@@ -737,7 +841,8 @@ function Tonight({ checklist, finishCheck }: { checklist: boolean; finishCheck: 
           <div className="sheet-body controls">
             <p>
               Paste up to 40 tab-separated rows for {dateLabel(date)}. Each pasted row replaces all
-              fields for that venue on save. Use TBC for unknowns and HH:mm for local times.
+              fields for that venue on save. Use TBC for unknowns and HH:mm for local times. Paste only
+              rows you intend to replace. Empty cells clear existing details.
             </p>
             <code>{importHeader.split('\t').join(' · ')}</code>
             <button

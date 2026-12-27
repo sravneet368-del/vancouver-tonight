@@ -57,3 +57,9 @@
 
 - Keep the Sunday 04:00 default changeover. From then to noon, include any Saturday entry that has a later confirmed close in the same D1 query. A separate after-hours link keeps it available up to the actual close. Previously shared venue links keep their own date and show expired facts as TBC.
 - When no verdict exists, a card can still show explicitly typical hours or a published door policy. Neither substitutes for tonight’s times in the late filter. Keep locally rehearsed member submissions when rotating the built-in sample reports.
+
+## Curator safeguards
+
+- Verified a full 40-row paste and save with one API write and an isolated Wrangler database. Five clearly synthetic slots exist only inside that test store. A bad final row rejects the entire batch before any write. Leave saved cells disabled during a request and prevent edits on a failed load.
+- Highlight the invalid venue, accept keyboard entry of other weekend dates and show separate venue-profile and nightly TBC lists. Warn on an in-app link or page unload with an unsaved nightly batch. An in-memory draft is still temporary. Save before using browser history or switching devices.
+- Each moderation decision must match the submission timestamp the curator saw and still be eligible for review. Editing a report invalidates the earlier decision even if both writes occur in one millisecond. A changed report must be read again.

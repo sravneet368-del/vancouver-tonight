@@ -134,7 +134,10 @@ test('one editable report per night, pending on change, owner checks, moderation
   assert.equal((await guest.get('venues/the-moose/reports')).length, 1)
   assert.equal((await admin.send('reports/' + id, 'PUT', report)).status, 404)
   assert.equal((await admin.send('reports/' + id, 'DELETE')).status, 404)
-  assert.equal((await admin.send('admin/reports/' + id, 'PUT', { status: 'approved' })).status, 200)
+  assert.equal(
+    (await admin.send('admin/reports/' + id, 'PUT', { status: 'approved', seenAt: now })).status,
+    200,
+  )
   assert.equal((await guest.get('venues/the-moose/reports')).length, 2)
   assert.equal((await guest.send('reports/' + id + '/flag', 'POST')).status, 401)
   for (let i = 0; i < 2; i++)
@@ -176,7 +179,15 @@ test('favourites, display names, claims queue, write limits, CSRF and deletion a
   assert.equal((await user.send('claims', 'POST', claim)).status, 429)
   const next = (await admin.get('admin/queue')).claims.find((c: { sample: boolean }) => !c.sample)
   assert.ok(next)
-  assert.equal((await admin.send('admin/claims/' + next.id, 'PUT', { status: 'resolved' })).status, 200)
+  assert.equal(
+    (
+      await admin.send('admin/claims/' + next.id, 'PUT', {
+        status: 'resolved',
+        seenAt: next.submittedAt,
+      })
+    ).status,
+    200,
+  )
   assert.equal((await admin.get('admin/queue')).claims.length, 3)
   await user.send('reports', 'POST', report)
   await user.send('reports/sample-report-0/flag', 'POST')
@@ -271,4 +282,21 @@ test('Sunday after 4am keeps the one confirmed late close accessible until 8am',
   )
   const fresh: Guide = await (await guest.send('guide', 'GET', undefined, close)).json()
   assert.deepEqual(fresh.nights, [])
+})
+
+test('a stale moderation view cannot publish a comment the curator never saw', async () => {
+  const { user, admin, guest } = setup()
+  await user.login('user')
+  await admin.login('admin')
+  const { id } = (await (await user.send('reports', 'POST', report)).json()) as { id: string }
+  const seen = (await admin.get('admin/queue')).reports.find((r) => r.id === id)!
+  const review = (seenAt: number) =>
+    admin.send('admin/reports/' + id, 'PUT', { status: 'approved', seenAt })
+  await user.send('reports/' + id, 'PUT', { ...report, comment: 'New text' })
+  assert.equal((await review(seen.submittedAt)).status, 409)
+  assert.equal((await guest.get('venues/the-moose/reports')).length, 1)
+  const latest = (await admin.get('admin/queue')).reports.find((r) => r.id === id)!
+  assert.equal(latest.comment, 'New text')
+  assert.equal((await review(latest.submittedAt)).status, 200)
+  assert.equal((await review(latest.submittedAt)).status, 409)
 })

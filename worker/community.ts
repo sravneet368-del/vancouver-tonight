@@ -101,7 +101,7 @@ export async function member(ctx: Context, active: Session) {
       // Match the original date and venue as well as the owner. An edit returns to moderation.
       const updated = await db
         .prepare(
-          `UPDATE reports SET coverPaid=?,drinks=?,predrank=?,busy=?,worth=?,comment=?,submittedAt=?,status='pending'
+          `UPDATE reports SET coverPaid=?,drinks=?,predrank=?,busy=?,worth=?,comment=?,submittedAt=max(submittedAt+1,?),status='pending'
          WHERE id=? AND userId=? AND venueId=? AND night=?`,
         )
         .bind(...values, own[1], uid, r.venueId, r.night)

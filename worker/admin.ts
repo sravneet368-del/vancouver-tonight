@@ -183,7 +183,12 @@ export async function admin(ctx: Context) {
   }
   const decision = path.match(/^\/api\/admin\/(claims|reports)\/([\w-]+)$/)
   if (decision && request.method === 'PUT') {
-    const status = line((await body(ctx)).status, 'decision', 16)
+    const { status: raw, seenAt } = await body(ctx)
+    const status = line(raw, 'decision', 16)
+    requireThat(
+      typeof seenAt === 'number' && Number.isSafeInteger(seenAt),
+      'Refresh the queue before deciding.',
+    )
     const reports = decision[1] === 'reports'
     requireThat(
       (reports ? ['approved', 'rejected'] : ['resolved', 'dismissed']).includes(status),
@@ -191,11 +196,14 @@ export async function admin(ctx: Context) {
     )
     const result = await db
       .prepare(
-        reports ? 'UPDATE reports SET status=? WHERE id=?' : 'UPDATE claims SET status=? WHERE id=?',
+        reports
+          ? `UPDATE reports SET status=? WHERE id=? AND submittedAt=? AND
+            (status='pending' OR (status='approved' AND EXISTS(SELECT 1 FROM flags WHERE reportId=reports.id)))`
+          : `UPDATE claims SET status=? WHERE id=? AND submittedAt=? AND status='pending'`,
       )
-      .bind(status, decision[2])
+      .bind(status, decision[2], seenAt)
       .run()
-    requireThat(result.meta.changes, 'This item is no longer available.', 404)
+    requireThat(result.meta.changes, 'This item changed. Refresh the queue and review it again.', 409)
     return json({ ok: true })
   }
   throw new Problem(404, 'Unknown admin action.')
