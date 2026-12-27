@@ -235,6 +235,15 @@ export function VenuePage() {
   if (!card) return <Missing />
   const { venue: v, night: n, summary: s } = card
   const claimPath = '/venue/' + v.id + '/claim?date=' + date
+  const menuLinks = v.menuUrl
+    ? [
+        v.menuUrl,
+        ...v.sources.filter(
+          (url) =>
+            url !== v.menuUrl && /(?:beer|cocktail|drink)s?[-_/]menu/i.test(new URL(url).pathname),
+        ),
+      ]
+    : []
   return (
     <div className="detail">
       <Back to={state?.from === '/saved' ? '/saved' : '/'}>
@@ -305,7 +314,18 @@ export function VenuePage() {
               19+ guide. Check each event’s ID policy.{' '}
               {v.menuNote && v.menuNote + ' · Regular menu examples, before extras.'}
             </p>
-            {v.menuUrl && <External href={v.menuUrl}>View drink menu</External>}
+            {menuLinks.length > 0 && (
+              <div className="link-row">
+                {menuLinks.map((url) => {
+                  const beer = /beers?[-_/]menu/i.test(new URL(url).pathname)
+                  return (
+                    <External key={url} href={url}>
+                      {menuLinks.length > 1 && beer ? 'Beer menu' : 'View drink menu'}
+                    </External>
+                  )
+                })}
+              </div>
+            )}
           </section>
           <section className="panel">
             <h2>Getting home</h2>

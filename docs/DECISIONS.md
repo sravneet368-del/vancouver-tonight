@@ -95,3 +95,8 @@
 - Generate field coverage and per-venue website and ticket links with the register. Keep counts reproducible from the same JSON. Let the seed and production-config helpers be imported from a Node REPL without running the CLI actions.
 - Verified a clean local clone, cached dependency install and a second independent Wrangler D1 store. The venue-only seed ran twice and kept 35 venues and zero user or night data. Local examples and their removal were then checked in the same isolated store.
 - Confirmed the personal GitHub CLI identity and created the requested private repository. Verified private visibility while it was still empty. No deployment, outreach, sign-in as the owner, cloud database, OAuth client or paid resource was used.
+
+## Final price review
+
+- A short review of regular public menus added serving sizes and priced examples at The Yale Saloon, Malone’s, El Furniture Warehouse, GRETA and The Alibi Room. This brings menu coverage to 14 venues. Link both lists where a venue publishes beer and cocktails separately. Keep the older WestOak PDF out of current figures. See [the register](DATA_SOURCES.md) for the menus, selections and date.
+- Keep a known filter active when the visitor chooses to clear only the filters with missing evidence. Verify posted menu prices never set the nightly cover. Recreate the review database from the updated seed after confirming the earlier store contained only synthetic activity.

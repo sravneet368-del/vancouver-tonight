@@ -33,7 +33,7 @@ const text = [
   '',
   'Regenerate with `npm run sources` after a seed change. All dates are ISO calendar dates in Vancouver. These public pages were reviewed individually. A directory entry supports an address. Check a dated listing before relying on tonight’s hours.',
   '',
-  `The seed contains **${venues.length} verified venue names and addresses**. ${count('hours')} have typical weekend hours, ${count('beerMin')} beer examples and ${count('cocktailMin')} cocktail examples from ${count('menuUrl')} menus. The production seed has **zero tonight claims**. Missing tonight rows mean TBC for every night field, including act, genre, door charge, free-before terms, hours, queue and verdict.`,
+  `The seed contains **${venues.length} verified venue names and addresses**. ${count('hours')} have typical weekend hours. ${count('menuUrl')} venues have verified menu examples, including ${count('beerMin')} with beer and ${count('cocktailMin')} with cocktails. The production seed has **zero tonight claims**. Missing tonight rows mean TBC for every night field, including act, genre, door charge, free-before terms, hours, queue and verdict.`,
   '',
   '## Coverage by field',
   '',

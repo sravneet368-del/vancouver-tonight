@@ -393,10 +393,10 @@ export default function Home({ filters, setFilters, sort, setSort, saved }: Prop
             className="text-button"
             onClick={() =>
               update({
-                genre: '',
+                genre: fields.includes('tonight’s genre') ? '' : filters.genre,
                 vibe: fields.includes('vibe') ? '' : filters.vibe,
-                maxCover: null,
-                openLate: false,
+                maxCover: fields.includes('cover') ? null : filters.maxCover,
+                openLate: fields.includes('closing time') ? false : filters.openLate,
               })
             }
           >

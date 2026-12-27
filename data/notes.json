@@ -9,17 +9,18 @@
   "good-co": "Throwbacks drawn from the regular Friday format.",
   "vogue-theatre": "Verify age and doors on the specific show.",
   "donnellans": "Destination Vancouver supplies address and hours.",
-  "granville-room": "Address from event organiser and directory, not the malformed street number in the venue footer. Hours from club section.",
+  "granville-room": "Address from event organiser and directory. The venue footer has a malformed street number. Hours from club section.",
   "gorg-o-mish": "Hours refer to Saturday and Sunday mornings. Special nights can start earlier.",
   "cabana": "Genres describe the Saturday Eden Room series only.",
-  "malones": "Included as the northern end of the Granville corridor.",
+  "malones": "Included as the northern end of the Granville corridor. [Cocktail menu](https://malones.bc.ca/menu/drink-menu).",
   "red-room": "Venue states Friday exception. Friday Latin and Top 40, Saturday bass programming.",
   "guilt-and-company": "Name, address and links from the Gastown business association.",
   "portside": "Hours from the contact page. Confirm guestlist before linking a specific event.",
   "cambie": "Bar address from the events page, distinct from the hostel.",
   "greta": "Party packages and weekday promotions excluded from prices.",
-  "alibi-room": "Station choice unclear at eastern edge. Check the trip planner.",
+  "alibi-room": "Station choice unclear at eastern edge. Check the trip planner. [Cocktail menu](https://alibi.ca/food-cocktail-menu/).",
   "the-pint": "Weekend programming as described by venue. No specials used as regular prices.",
   "hello-goodbye": "Regular Friday and Saturday formats combined. Recheck the night.",
-  "bartholomew": "Address, nearest station and hours from VanPubs. Check with the bar before travel."
+  "bartholomew": "Address, nearest station and hours from VanPubs. Check with the bar before travel.",
+  "westoak": "The [current menu page](https://westoakrestaurant.com/pages/menu) linked a [2025 drink PDF](https://cdn.shopify.com/s/files/1/0574/2995/0623/files/WO-COCKTAILS-JUNE2025.pdf?v=1748894970). Prices left TBC pending a newer list."
 }

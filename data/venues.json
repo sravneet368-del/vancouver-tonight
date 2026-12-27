@@ -103,12 +103,12 @@
     "hours": "8 pm – late",
     "dressCode": null,
     "door": null,
-    "beerMin": null,
-    "beerMax": null,
+    "beerMin": 10.95,
+    "beerMax": 10.95,
     "cocktailMin": null,
     "cocktailMax": null,
-    "menuNote": null,
-    "menuUrl": null,
+    "menuNote": "16 oz domestic and local draft beer. Buckets and refill offers excluded",
+    "menuUrl": "https://yalesaloon.com/menu",
     "vibes": [
       "Line dancing",
       "Dance floor"
@@ -121,7 +121,8 @@
     "instagram": null,
     "sources": [
       "https://yalesaloon.com/",
-      "https://yalesaloon.com/faq"
+      "https://yalesaloon.com/faq",
+      "https://yalesaloon.com/menu"
     ],
     "lastVerified": "2026-12-27",
     "featured": false
@@ -359,12 +360,12 @@
     "hours": "11 am – 2 am",
     "dressCode": null,
     "door": null,
-    "beerMin": null,
-    "beerMax": null,
-    "cocktailMin": null,
-    "cocktailMax": null,
-    "menuNote": null,
-    "menuUrl": null,
+    "beerMin": 9.5,
+    "beerMax": 10.5,
+    "cocktailMin": 10.25,
+    "cocktailMax": 13.95,
+    "menuNote": "14 oz draft beers · individual drinks in Favourites, from Swedish Fish to Warehouse Margarita",
+    "menuUrl": "https://warehousegroup.ca/menu/el-furniture-warehouse-granville/",
     "vibes": [
       "Late bites",
       "DJs"
@@ -374,7 +375,8 @@
     "website": "https://warehousegroup.ca/vancouver-bc-granville-st/",
     "instagram": null,
     "sources": [
-      "https://warehousegroup.ca/vancouver-bc-granville-st/"
+      "https://warehousegroup.ca/vancouver-bc-granville-st/",
+      "https://warehousegroup.ca/menu/el-furniture-warehouse-granville/"
     ],
     "lastVerified": "2026-12-27",
     "featured": false
@@ -557,12 +559,12 @@
     "hours": "11 am – 1 am",
     "dressCode": null,
     "door": null,
-    "beerMin": null,
-    "beerMax": null,
-    "cocktailMin": null,
-    "cocktailMax": null,
-    "menuNote": null,
-    "menuUrl": null,
+    "beerMin": 7,
+    "beerMax": 9,
+    "cocktailMin": 13,
+    "cocktailMax": 14,
+    "menuNote": "14–20 oz German and Honey Brown lagers · 2 oz spritz, margarita and espresso martini",
+    "menuUrl": "https://malones.bc.ca/menu/beer-menu",
     "vibes": [
       "Sports bar",
       "Craft beer"
@@ -572,7 +574,9 @@
     "website": "https://malones.bc.ca/",
     "instagram": null,
     "sources": [
-      "https://malones.bc.ca/"
+      "https://malones.bc.ca/",
+      "https://malones.bc.ca/menu/beer-menu",
+      "https://malones.bc.ca/menu/drink-menu"
     ],
     "lastVerified": "2026-12-27",
     "featured": false
@@ -849,12 +853,12 @@
     "hours": "4 pm – 3 am",
     "dressCode": null,
     "door": null,
-    "beerMin": null,
-    "beerMax": null,
-    "cocktailMin": null,
-    "cocktailMax": null,
-    "menuNote": null,
-    "menuUrl": null,
+    "beerMin": 7.39,
+    "beerMax": 8.04,
+    "cocktailMin": 13.91,
+    "cocktailMax": 13.91,
+    "menuNote": "16.5 oz house blonde and selected taps · 2 oz Handcrafted Cocktails",
+    "menuUrl": "https://gretabar.com/vancouver/food-menu/",
     "vibes": [
       "Arcade",
       "Cocktails"
@@ -864,7 +868,8 @@
     "website": "https://gretabar.com/vancouver/",
     "instagram": null,
     "sources": [
-      "https://gretabar.com/vancouver/"
+      "https://gretabar.com/vancouver/",
+      "https://gretabar.com/vancouver/food-menu/"
     ],
     "lastVerified": "2026-12-27",
     "featured": false
@@ -879,12 +884,12 @@
     "hours": "4 pm – midnight",
     "dressCode": null,
     "door": null,
-    "beerMin": null,
-    "beerMax": null,
-    "cocktailMin": null,
-    "cocktailMax": null,
-    "menuNote": null,
-    "menuUrl": null,
+    "beerMin": 11.75,
+    "beerMax": 11.75,
+    "cocktailMin": 16,
+    "cocktailMax": 19,
+    "menuNote": "16 oz Alibi Lager and Pale Ale · selected classic cocktails from Tequila Sunrise to Old Fashioned",
+    "menuUrl": "https://alibi.ca/beer-menu/",
     "vibes": [
       "Craft beer",
       "Pub"
@@ -895,7 +900,9 @@
     "instagram": null,
     "sources": [
       "https://alibi.ca/",
-      "https://alibi.ca/contact-us/"
+      "https://alibi.ca/contact-us/",
+      "https://alibi.ca/beer-menu/",
+      "https://alibi.ca/food-cocktail-menu/"
     ],
     "lastVerified": "2026-12-27",
     "featured": false

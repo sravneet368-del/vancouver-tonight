@@ -258,3 +258,21 @@ test('bookmark from guest mode returns to the guide and saves the requested venu
   await page.getByRole('button', { name: 'Unsave The Roxy', exact: true }).click()
   await expect(page.getByText('No saved venues yet')).toBeVisible()
 })
+
+test('separate menus stay directly accessible and regular prices never become tonight’s cover', async ({
+  page,
+}) => {
+  await page.goto('/venue/alibi-room')
+  await expect(page.getByRole('link', { name: 'Beer menu' })).toHaveAttribute(
+    'href',
+    'https://alibi.ca/beer-menu/',
+  )
+  await expect(page.getByRole('link', { name: 'View drink menu' })).toHaveAttribute(
+    'href',
+    'https://alibi.ca/food-cocktail-menu/',
+  )
+  await expect(page.getByText('$16–$19', { exact: true })).toBeVisible()
+  await expect(
+    page.locator('.feature-panel .metrics > div').filter({ hasText: 'Cover' }).locator('strong'),
+  ).toHaveText('TBC')
+})
