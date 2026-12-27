@@ -78,3 +78,9 @@
 
 - Count waitlist and Google-account emails once across both lists in the admin total. Expose only totals to the curator. Keep member names and emails out of downloads. Visitor and repeat-visit measurement still require a choice of method before the pilot. No analytics beacon is installed.
 - Exercise Thursday and Sunday morning with a fixed browser clock and public responses from the same Worker handler using disposable SQLite. Verify venue-only production mode routes to the Google button. Keep real login and the hosting account untouched.
+
+## Pilot protocol
+
+- Budget 110 curator minutes per week. Thursday is the first pass and Friday at 6 pm is the main manual update. No automatic publication or outreach. Keep all launch material in a draft state.
+- Treat the return threshold conservatively. Both weekend 2 and weekend 3 must reach 30% of the same original cohort. Use genuine approved reports, deduplicated interest and distinct venues replying. Require all continuation targets together and all three kill conditions together. A missing measure is unknown. Use owner review for the middle range.
+- A voluntary code tally can supply a lower bound for an invited group. It cannot establish a low public visitor count. Decide the measurement plan before the pilot. Use no undisclosed tracking, private attendee list or paid tooling.
