@@ -106,3 +106,10 @@
 - The local D1 interface rejected the optional SQLite integrity pragma. Used D1 foreign-key checks and repeated both seed modes in fresh SQLite stores with full integrity checks. All supported checks passed. Physical device installation, production CPU, hosted provider consent and live door information remain unverified.
 - Stopped local servers after testing, leaving the migrated and seeded review state intact. A fresh startup aligns the sample picks with the current Vancouver weekend and leaves the documented port free. Keep only the six requested captures in Git.
 - Pushed the completed application to the verified private personal repository. The branch matched local commit 3e0a8e4. Keep the handoff and this receipt in a closing documentation commit.
+
+## 28 December 2026 · Public review
+
+- The owner requested public visibility for the existing personal repository and a GitHub Pages deployment after the temporary preview expired. Reviewed the 21 existing commits, screenshots and repository activity before changing visibility. The original private handoff records describe the earlier state.
+- Use the root of the dedicated `gh-pages` branch for the [review](https://sravneet368-del.github.io/vancouver-tonight/). Keep source on `main`. GitHub Pages did not support the original private repository on the current plan. No paid upgrade, new account, custom domain or second repository was needed.
+- Build the React screens under `/vancouver-tonight/` with a browser-only adapter for review. Render guest pages at build time, provide real directories for deep links, and scope the manifest, service worker and cache to the project. Discard test email addresses and isolate simulated changes by tab. The normal Worker build keeps its original server authorization and loopback restrictions.
+- Publish only the audited static output. Keep the Worker, D1 migration, local databases, credentials, production configuration and any temporary deployment access links out of the published site. The site is a simulation with labelled samples. It does not collect live reports.

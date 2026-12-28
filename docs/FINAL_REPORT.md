@@ -1,5 +1,7 @@
 # Vancouver Tonight · Sprint 1 handoff
 
+> This report records the December 27 handoff. On December 28 the repository became public and the [GitHub Pages demo](https://sravneet368-del.github.io/vancouver-tonight/) went live. See the [current review instructions](../README.md#github-pages-review).
+
 **27 December 2026** · The local pilot is built, seeded and tested. Spend was **$0**. The only external write was the requested private GitHub repository. The site remains undeployed. There was no live Google sign-in, account or OAuth client creation, hosted Cloudflare resource, purchase, public post or outreach.
 
 ## Review it now

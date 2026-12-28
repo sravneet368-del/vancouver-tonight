@@ -2,7 +2,11 @@
 
 A 19+ Friday and Saturday guide for Granville, Gastown and Yaletown. Compare music, door prices, typical drinks and the curator’s verdict. Browse without an account. Sign in to save venues, report a visit or request a correction.
 
-**Local build · 35 sourced profiles · 30-day pilot.** The deployment seed starts every nightly field at TBC. The screenshots are local examples from the Dec 26, 2026 operating night. A historical report median is separate from tonight’s cover.
+**[Open the interactive demo on GitHub Pages](https://sravneet368-del.github.io/vancouver-tonight/)** · [Try a demo role](https://sravneet368-del.github.io/vancouver-tonight/signin/) · [Review a venue](https://sravneet368-del.github.io/vancouver-tonight/venue/the-moose/)
+
+The public demo uses 35 sourced profiles and labelled examples. Browse without signing in. Use fictional inputs when trying the demo roles. Bookmarks, reports and moderation changes stay in the current tab. The waitlist discards entered addresses. For the full Worker and database, [run locally](#run-locally).
+
+**30-day pilot.** The deployment seed starts every nightly field at TBC. The screenshots are local examples from the Dec 26, 2026 operating night. A historical report median is separate from tonight’s cover.
 
 <p>
   <img src="docs/screenshots/home-390.png" width="245" alt="Weekend lineup with a sample recommendation and unconfirmed cover">
@@ -11,6 +15,20 @@ A 19+ Friday and Saturday guide for Granville, Gastown and Yaletown. Compare mus
 </p>
 
 [Mobile home](docs/screenshots/home-390.png) · [Venue](docs/screenshots/venue-390.png) · [Report](docs/screenshots/report-390.png) · [Sign-in](docs/screenshots/sign-in-390.png) · [Admin queue](docs/screenshots/admin-queue-390.png) · [Desktop](docs/screenshots/home-desktop.png)
+
+## GitHub Pages review
+
+The [public review](https://sravneet368-del.github.io/vancouver-tonight/) has no timed expiry. GitHub serves the root of the [gh-pages branch](https://github.com/sravneet368-del/vancouver-tonight/tree/gh-pages) over HTTPS. Keep Pages enabled and the repository public on GitHub Free. [GitHub Pages availability](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+
+1. Try a Friday or Saturday, filter by area and open a profile. Unknown values stay TBC. Example reports and verdicts carry sample labels.
+2. To review moderation, choose **Sign in** and use the demo user. Save a venue and send a test report. Sign out from **Account**. In the same tab, choose the demo admin and open **Queue**.
+3. Start a fresh tab directly from the review URL for an independent session. The demo also resets when the Vancouver weekend changes. Without JavaScript, guest and venue pages show a dated snapshot.
+
+The [review build](review/build.mjs) uses the same React screens with a [browser-only data adapter](review/host.ts). It cannot test live Google sign-in, shared persistence or server authorization. The regular Vite build uses the Worker API. The two builds have separate output directories and offline caches.
+
+After `npm ci`, run `npm run build:pages` and `npm run test:pages`. Use `npm run preview:pages` for a [local preview](http://127.0.0.1:8799/vancouver-tonight/). To verify the published site, run `TEST_GITHUB_PAGES=1 npm run test:pages`.
+
+When a refresh is authorized, update a clean checkout of `gh-pages` with only the contents of `.local/pages-site/`, including `.nojekyll`. Remove obsolete build files in that checkout, review the staged files and push a normal commit. Never publish the parent `.local/` directory. Changes to `main` alone do not update the live review.
 
 ## Run locally
 
@@ -74,7 +92,7 @@ Repeat seeding inserts missing rows and preserves curator edits. To launch witho
 
 ## Owner launch checklist
 
-**These are future owner actions.** Stop here for local review. The steps below create personal resources and ultimately make a public site. Use an isolated personal browser profile and a free personal Cloudflare account. Never use an employer identity, tenant, licence or payment method. Stop if a step asks for billing, a purchase, unapproved access or a domain you cannot verify.
+**These are future owner actions for a live backend.** The GitHub Pages review works without these steps. The steps below create personal resources and ultimately make a public site. Use an isolated personal browser profile and a free personal Cloudflare account. Never use an employer identity, tenant, licence or payment method. Stop if a step asks for billing, a purchase, unapproved access or a domain you cannot verify.
 
 ### 1. Establish the personal Worker address
 

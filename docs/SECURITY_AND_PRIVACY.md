@@ -1,5 +1,7 @@
 # Security and privacy
 
+> This document covers the Worker and D1 application. The [GitHub Pages review](../README.md#github-pages-review) simulates actions in browser tab storage and uses fictional roles. Use test inputs only. The review provides no shared accounts or backend authorization.
+
 **Boundary** · Static assets are public. The Worker checks the exact environment and origin, method, session, role, ownership and validated fields for each API action. Hiding a control is a usability choice. The database is accessible through the Worker binding and the owner’s personal Cloudflare account. Keep that account and the Google project restricted to their owner.
 
 ## Permissions
