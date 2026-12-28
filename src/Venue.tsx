@@ -1,3 +1,4 @@
+import { host } from './guideHost'
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import {
@@ -91,7 +92,7 @@ function Rows({ rows }: { rows: [string, ReactNode][] }) {
 
 function Comments({ venue: v }: { venue: Venue }) {
   const { account, mutate, date, notify, offline } = useApp()
-  const [rows, setRows] = useState<PublicReport[]>()
+  const [rows, setRows] = useState<PublicReport[] | undefined>(() => host.snapshot?.comments(v.id))
   const [failure, setFailure] = useState('')
   const [flag, setFlag] = useState('')
   const [sent, setSent] = useState<string[]>([])

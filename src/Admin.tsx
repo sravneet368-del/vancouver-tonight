@@ -1,3 +1,4 @@
+import { host } from './guideHost'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import {
@@ -532,7 +533,7 @@ function Tonight({ checklist, finishCheck }: { checklist: boolean; finishCheck: 
         !link ||
         link.target ||
         link.hasAttribute('download') ||
-        link.pathname === '/admin' ||
+        link.pathname === import.meta.env.BASE_URL + 'admin' ||
         e.ctrlKey ||
         e.metaKey ||
         e.shiftKey ||
@@ -903,12 +904,7 @@ function Exports({ queue }: { queue?: Queues }) {
       </p>
       <div className="form-pair">
         {['csv', 'json'].map((fmt) => (
-          <a
-            key={fmt}
-            className="btn secondary"
-            href={`/api/admin/export?format=${fmt}&date=${date}`}
-            download
-          >
+          <a key={fmt} className="btn secondary" {...host.download(fmt, date)} download>
             <ArrowDownToLine size={17} />
             {fmt.toUpperCase()}
           </a>
@@ -922,8 +918,14 @@ function Exports({ queue }: { queue?: Queues }) {
             {queue.totals.reports} · Approved {queue.totals.approved}
           </p>
           <span className="muted small">
-            {queue.totals.interest} distinct emails across waitlist and accounts. Accounts exclude demo
-            identities. Report counts exclude sample rows.
+            {host.review ? (
+              'Demo totals exclude simulated accounts and sample reports. Waitlist addresses are discarded.'
+            ) : (
+              <>
+                {queue.totals.interest} distinct emails across waitlist and accounts. Accounts exclude
+                demo identities. Report counts exclude sample rows.
+              </>
+            )}
           </span>
         </>
       )}

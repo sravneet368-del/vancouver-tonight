@@ -1,3 +1,4 @@
+import { guideCSV } from '../shared/export.ts'
 import { addDays, dayOf, weekend } from '../shared/time.ts'
 import type { Claim, Night, Queues, Report } from '../shared/types.ts'
 import {
@@ -54,52 +55,13 @@ async function queue(ctx: Context) {
   }
   return json(result)
 }
-export function csvCell(value: unknown) {
-  const s = Array.isArray(value) ? value.join(' | ') : String(value ?? 'TBC')
-  return '"' + (/^\s*[=+\-@]/.test(s) ? "'" : '') + s.replaceAll('"', '""') + '"'
-}
 async function exportFile(ctx: Context) {
   const format = ctx.url.searchParams.get('format')
   requireThat(format === 'json' || format === 'csv', 'Choose CSV or JSON.')
   const requested = ctx.url.searchParams.get('date')
   const date = requested ? nightDate(requested) : weekend(ctx.now).selected
   const guide = await loadGuide(ctx, dayOf(date) === 5 ? date : addDays(date, -1), true)
-  let result: string
-  if (format === 'json') result = JSON.stringify(guide)
-  else {
-    const rows = guide.venues.map((v) => {
-      const n = guide.nights.find((row) => row.venueId === v.id && row.date === date)
-      const s = guide.summaries.find((row) => row.venueId === v.id)
-      return {
-        ...v,
-        date,
-        act: n?.act,
-        genre: n?.genre,
-        cover: n?.cover,
-        guestlist: n?.guestlist,
-        opens: n?.opens,
-        closes: n?.closes,
-        verdict: n?.verdict,
-        reason: n?.reason,
-        queue: n?.queue,
-        sourceUrl: n?.sourceUrl,
-        checkedOn: n?.checkedOn,
-        updatedAt: n?.updatedAt ? new Date(n.updatedAt).toISOString() : null,
-        sampleNight: !!n?.sample,
-        count: s?.count ?? 0,
-        medianCover: s?.medianCover,
-        busy: s?.busy,
-        worth: s?.worth,
-        lastDate: s?.lastDate,
-        sampleReports: !!s?.sample,
-      }
-    })
-    result = rows.length
-      ? [Object.keys(rows[0]), ...rows.map((r) => Object.values(r))]
-          .map((row) => row.map(csvCell).join(','))
-          .join('\r\n')
-      : ''
-  }
+  const result = format === 'json' ? JSON.stringify(guide) : guideCSV(guide, date)
   return new Response(result, {
     headers: {
       'Content-Type': format === 'json' ? 'application/json; charset=utf-8' : 'text/csv; charset=utf-8',

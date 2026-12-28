@@ -1,3 +1,4 @@
+import { host } from './guideHost'
 import { useCallback, useEffect, useMemo, useRef, useState, lazy, Suspense } from 'react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router'
 import { Bookmark, Compass, Info, ShieldCheck, UserRound, WifiOff, X } from 'lucide-react'
@@ -49,10 +50,10 @@ function Navigation({ account, demo }: { account: Account; demo: boolean }) {
 
 const scrollPositions = new Map<string, number>()
 export default function App() {
-  const [guide, setGuide] = useState<Guide>()
+  const [guide, setGuide] = useState<Guide | undefined>(host.snapshot?.guide)
   const [account, setAccount] = useState<Account>(guest)
   const [offline, setOffline] = useState(false)
-  const [ready, setReady] = useState(false)
+  const [ready, setReady] = useState(!!host.snapshot)
   const [loadError, setLoadError] = useState('')
   const [flash, setFlash] = useState('')
   const [now, setNow] = useState(Date.now)

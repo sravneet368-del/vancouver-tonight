@@ -1,3 +1,4 @@
+import { host } from './guideHost'
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import {
@@ -46,7 +47,9 @@ export function SignIn() {
         const me = await refreshMe()
         if (!me.user)
           throw new Error(
-            'Use the HTTPS demo in Safari, or open localhost in Chrome with cookies enabled.',
+            host.review
+              ? 'Reopen the review and try again.'
+              : 'Use the HTTPS demo in Safari, or open localhost in Chrome with cookies enabled.',
           )
         notify(
           pick
@@ -83,8 +86,12 @@ export function SignIn() {
       <div className="panel controls">
         {guide.demo && (
           <div className="demo-copy">
-            <strong>Local demo</strong>
-            <p>Try either role without a Google account. Demo activity stays in this local database.</p>
+            <strong>{host.review ? 'Review demo' : 'Local demo'}</strong>
+            <p>
+              {host.review
+                ? 'Use fictional details. Try both roles in this tab by signing out between visits. Changes stay in this tab.'
+                : 'Try either role without a Google account. Demo activity stays in this local database.'}
+            </p>
           </div>
         )}
         <label className="check">
@@ -345,7 +352,11 @@ export function About() {
         {done ? (
           <p className="with-icon">
             <CheckCircle2 size={19} />
-            {guide.demo ? 'Added to the local demo list. No email sent.' : 'You’re on the waitlist.'}
+            {host.review
+              ? 'Added to the local demo count. Address discarded.'
+              : guide.demo
+                ? 'Added to the local demo list. No email sent.'
+                : 'You’re on the waitlist.'}
           </p>
         ) : (
           <form className="controls" onSubmit={submit}>
@@ -353,7 +364,7 @@ export function About() {
               Email address
               <input
                 type="email"
-                autoComplete="email"
+                autoComplete={host.review ? 'off' : 'email'}
                 maxLength={254}
                 required
                 value={address}
@@ -366,9 +377,11 @@ export function About() {
               Join waitlist <ArrowRight size={17} />
             </Action>
             <p className="small muted">
-              {guide.demo
-                ? 'Use a test address. No email leaves the demo.'
-                : 'By joining, you agree to receive pilot updates. No account required.'}
+              {host.review
+                ? 'Use a test address. The demo discards it and sends no email.'
+                : guide.demo
+                  ? 'Use a test address. No email leaves the demo.'
+                  : 'By joining, you agree to receive pilot updates. No account required.'}
             </p>
           </form>
         )}
@@ -391,30 +404,54 @@ export function About() {
           and identifying details before publication. Only approved reports contribute to crowd scores,
           value and median cover. Use “Report comment” to request a second look.
         </p>
-        <h2>Privacy</h2>
-        <p>
-          We use a Google account ID, email, editable name and a secure sign-in cookie to manage your
-          account. Your name, email, drinks count and pre-drink answer stay out of public reports.
-          Approved amounts, scores, comments and dates are public. Keep personal details out of
-          submissions.
-        </p>
-        <p>
-          We store saved venues, corrections, flags and short-lived abuse counters. A waitlist address is
-          only for pilot updates. Delete reports or your account in Account. Account deletion also
-          removes a matching waitlist entry. Guest waitlist entries are due for removal at the end of the
-          pilot.
-        </p>
+        {host.review ? (
+          <>
+            <h2>Review privacy</h2>
+            <p>
+              Use fictional inputs. Demo roles, saved venues, edits and reports live in this tab. They
+              reset when the tab closes or the guide changes weekends. The waitlist counts test
+              submissions and discards the address. This preview does not connect to Google or a live
+              user database.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2>Privacy</h2>
+            <p>
+              We use a Google account ID, email, editable name and a secure sign-in cookie to manage your
+              account. Your name, email, drinks count and pre-drink answer stay out of public reports.
+              Approved amounts, scores, comments and dates are public. Keep personal details out of
+              submissions.
+            </p>
+            <p>
+              We store saved venues, corrections, flags and short-lived abuse counters. A waitlist
+              address is only for pilot updates. Delete reports or your account in Account. Account
+              deletion also removes a matching waitlist entry. Guest waitlist entries are due for removal
+              at the end of the pilot.
+            </p>
+          </>
+        )}
         <h2>Affiliate disclosure</h2>
         <p>
           There are no affiliate arrangements in this pilot. We’ll label any future paid links here and
           beside the link.
         </p>
         <p className="small">
-          <a className="inline-link" href="/licenses.txt" target="_blank" rel="noreferrer">
+          <a
+            className="inline-link"
+            href={import.meta.env.BASE_URL + 'licenses.txt'}
+            target="_blank"
+            rel="noreferrer"
+          >
             App licences
           </a>
           {' · '}
-          <a className="inline-link" href="/font-licenses.txt" target="_blank" rel="noreferrer">
+          <a
+            className="inline-link"
+            href={import.meta.env.BASE_URL + 'font-licenses.txt'}
+            target="_blank"
+            rel="noreferrer"
+          >
             Font licences
           </a>
         </p>

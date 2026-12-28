@@ -5,7 +5,7 @@ import { handle } from '../worker/index.ts'
 import { blankNight } from '../shared/validate.ts'
 import { database, appOrigin, request, now } from './db.ts'
 import { afterHours, cardsFor } from '../shared/catalog.ts'
-import { csvCell } from '../worker/admin.ts'
+import { csvCell } from '../shared/export.ts'
 import type { Account, Guide, PublicReport, Queues, Night } from '../shared/types.ts'
 
 const report = {

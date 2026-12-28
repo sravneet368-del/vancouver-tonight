@@ -1,3 +1,4 @@
+import { host } from './guideHost'
 import type { Account, Guide, Venue } from '../shared/types.ts'
 
 export class ApiError extends Error {
@@ -10,7 +11,7 @@ export class ApiError extends Error {
 async function response(path: string, init: RequestInit = {}) {
   let result: Response
   try {
-    result = await fetch('/api/' + path, { ...init, credentials: 'same-origin' })
+    result = await host.request(path, init)
   } catch {
     throw new ApiError(0, 'You’re offline. Reconnect and try again.')
   }
